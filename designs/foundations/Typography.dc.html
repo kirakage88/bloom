@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bloom typography</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&amp;family=Cherry+Bomb+One&amp;family=Pixelify+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0;line-height:1.3}</style>
+</helmet>
+<div style="width: 1200px; height: 600px; box-sizing: border-box; padding: 30px 40px; font-family: 'Baloo 2', sans-serif; color: #2B3A6B; background-color: #F2F7FF; background-image: radial-gradient(#D9E5FF 1.5px, transparent 1.5px); background-size: 20px 20px; display: flex; gap: 24px">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 14px">
+<div style="position: relative; overflow: hidden; background: #FFF4F8; border: 3px solid #F4A6C6; border-radius: 28px; padding: 16px 20px">
+<p style="margin: 0; font-family: 'Pixelify Sans', sans-serif; font-size: 13px; color: #8A2552">DISPLAY · CHERRY BOMB ONE</p>
+<p style="margin: 4px 0 0; font-family: 'Cherry Bomb One', sans-serif; font-size: 58px; line-height: 1.05; color: #C93A72">Aa bloom ♡</p>
+<p style="margin: 4px 0 0; font-size: 14px; color: #6B1F45; font-weight: 700">squishy, bubbly titles: "habits", "progress", "today's habits"</p>
+</div>
+<div style="background: #FFFFFF; border: 2.5px solid #A9BFEF; border-radius: 28px; padding: 16px 20px">
+<p style="margin: 0; font-family: 'Pixelify Sans', sans-serif; font-size: 13px; color: #8A2552">BODY & UI · BALOO 2 · 500–800</p>
+<p style="margin: 4px 0 0; font-weight: 800; font-size: 42px; line-height: 1.05">Aa Bb Cc 123</p>
+<p style="margin: 4px 0 0; font-size: 14px; color: #4A63B8; font-weight: 700">round and chunky, but easy to read: habit names, pills, buttons</p>
+</div>
+<div style="position: relative; overflow: hidden; border-radius: 28px; border: 3px solid #FFFFFF; box-shadow: 0 0 0 2.5px #A9BFEF; background-color: #7C98E4; background-image: conic-gradient(rgba(255,255,255,.13) 25%, transparent 0 50%, rgba(255,255,255,.13) 0 75%, transparent 0), linear-gradient(180deg, #A3BAF2, #6584D8); background-size: 44px 44px, 100% 100%; padding: 16px 20px; color: #FFFFFF">
+<p style="margin: 0; display: inline-block; background: #FFFFFF; color: #2B3A6B; border-radius: 999px; padding: 0 10px; font-family: 'Pixelify Sans', sans-serif; font-size: 13px">PIXEL ACCENT · PIXELIFY SANS</p>
+<p style="margin: 6px 0 0; font-family: 'Pixelify Sans', sans-serif; font-weight: 600; font-size: 44px; line-height: 1; text-shadow: 3px 3px 0 #4E6CC4">23 days ^ᴗ^</p>
+<p style="margin: 6px 0 0; display: inline-block; background: #FFFFFF; color: #2B3A6B; border-radius: 999px; padding: 0 10px; font-size: 13px; font-weight: 800">big streak numbers & kaomoji on sky cards</p>
+</div>
+</div>
+<div style="flex: 1.05; position: relative; overflow: hidden; background: #FFFFFF; border: 2.5px solid #A9BFEF; border-radius: 28px; padding: 18px 22px 30px; display: flex; flex-direction: column">
+<svg width="30" height="44" viewBox="0 0 34 50" style="position: absolute; right: 22px; top: -3px" aria-hidden="true"><path d="M2 0h30v48L17 37 2 48z" fill="#F4A6C6" stroke="#2B3A6B" stroke-width="2"/></svg>
+<span style="align-self: flex-start; border: 2.5px solid #2B3A6B; border-radius: 999px; padding: 0 14px; font-weight: 800; font-size: 14px">scale</span>
+<sc-for list="{{scale}}" as="t" hint-placeholder-count="7">
+<div style="display: flex; align-items: center; gap: 14px; padding: 8px 0; border-bottom: 2px dotted #DCE7FF">
+<span style="flex: none; width: 128px; display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 800">{{t.role}}</span><span style="font-family: 'Pixelify Sans', sans-serif; font-size: 12px; color: #8A2552">{{t.spec}}</span></span>
+<span style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: {{t.font}}; font-size: {{t.size}}; font-weight: {{t.weight}}; color: {{t.color}}; line-height: 1.2">{{t.sample}}</span>
+</div>
+</sc-for>
+<p style="margin: 10px 0 0; font-size: 13px; color: #4A63B8; font-weight: 700">lowercase titles · UPPERCASE only for header pills · body never under 13px</p>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":600}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const C = "'Cherry Bomb One', sans-serif", B = "'Baloo 2', sans-serif", P = "'Pixelify Sans', sans-serif";
+    const scale = [
+      ['Page title','Cherry Bomb · 36',C,'36px',400,'#C93A72','good morning, Kira'],
+      ['Card title','Cherry Bomb · 28',C,'28px',400,'#2B3A6B',"today's habits"],
+      ['Streak number','Pixelify 600 · 40',P,'40px',600,'#4E6CC4','23 days'],
+      ['Header pill','Baloo 800 · 22 caps',B,'22px',800,'#2B3A6B','MY HABITS!!'],
+      ['Habit name','Baloo 800 · 16',B,'16px',800,'#2B3A6B','skincare routine'],
+      ['Subheading','Baloo 700 · 15',B,'15px',700,'#4A63B8','tap to check it off'],
+      ['Time chip','Baloo 800 · 13',B,'13px',800,'#5C1838','8AM · 9:30PM']
+    ].map(([role,spec,font,size,weight,color,sample]) => ({ role, spec, font, size, weight, color, sample }));
+    return { scale };
+  }
+}
+</script>
+</body>
+</html>

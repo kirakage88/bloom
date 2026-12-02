@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bloom landing page</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&amp;family=Cherry+Bomb+One&amp;family=Pixelify+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;line-height:1.3;background:#CFE0FF}
+a{color:#2B3A6B}a:hover{color:#B02E63}
+button{font-family:inherit;cursor:pointer}
+.dots{background-color:#CFE0FF;background-image:radial-gradient(#FFFFFF 1.6px,transparent 1.6px);background-size:26px 26px}
+.idots{background-color:#F2F7FF;background-image:radial-gradient(#D9E5FF 1.5px,transparent 1.5px);background-size:20px 20px}
+.sky{background-color:#7C98E4;background-image:conic-gradient(rgba(255,255,255,.13) 25%,transparent 0 50%,rgba(255,255,255,.13) 0 75%,transparent 0),linear-gradient(180deg,#A3BAF2,#6584D8);background-size:44px 44px,100% 100%}
+</style>
+</helmet>
+<div class="dots" style="position: relative; overflow: hidden; min-height: 100vh; box-sizing: border-box; padding: 24px 20px 56px; font-family: 'Baloo 2', sans-serif; color: #2B3A6B">
+<svg width="86" height="70" viewBox="0 0 22 18" style="position: absolute; left: 2%; top: 260px" aria-hidden="true"><path d="M1 3a2 2 0 0 1 2-2h5l2 2.5h9a2 2 0 0 1 2 2V15a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z" fill="#FFFFFF" stroke="#7F9BE0" stroke-width="1"/></svg>
+<svg width="70" height="58" viewBox="0 0 22 18" style="position: absolute; right: 3%; top: 760px" aria-hidden="true"><path d="M1 3a2 2 0 0 1 2-2h5l2 2.5h9a2 2 0 0 1 2 2V15a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z" fill="#FFFFFF" stroke="#7F9BE0" stroke-width="1"/></svg>
+<svg width="26" height="26" viewBox="0 0 24 24" style="position: absolute; right: 7%; top: 130px" aria-hidden="true"><path d="M12 2l10 10-10 10L2 12z" fill="none" stroke="#FFFFFF" stroke-width="2.5"/></svg>
+<div style="position: absolute; left: 0; top: 1200px; width: 36px; height: 108px; background-image: conic-gradient(#FFFFFF 25%, transparent 0 50%, #FFFFFF 0 75%, transparent 0); background-size: 36px 36px; opacity: .8"></div>
+
+<header style="position: relative; max-width: 1120px; margin: 0 auto 26px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+<svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3.2 4.5 6.9 4.5c2.1 0 3.6 1.2 5.1 3 1.5-1.8 3-3 5.1-3 3.7 0 6 3.8 4.5 7.3C19.5 16.4 12 21 12 21z" fill="#F4A6C6" stroke="#2B3A6B" stroke-width="1.6"/></svg>
+<span style="font-family: 'Cherry Bomb One', sans-serif; font-size: 36px; line-height: 1">bloom</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 4px; background: #FFFFFF; border: 2.5px solid #2B3A6B; border-radius: 999px; padding: 5px; box-shadow: 4px 4px 0 #9DB6EC">
+<a href="#features" style="text-decoration: none; font-weight: 700; font-size: 15px; padding: 8px 16px; border-radius: 999px">features</a>
+<a href="#how" style="text-decoration: none; font-weight: 700; font-size: 15px; padding: 8px 16px; border-radius: 999px">how it works</a>
+<a href="#garden" style="text-decoration: none; font-weight: 700; font-size: 15px; padding: 8px 16px; border-radius: 999px">streak garden</a>
+</nav>
+<div style="display: flex; gap: 8px">
+<a href="Login.dc.html" style="text-decoration: none; font-weight: 800; font-size: 15px; padding: 10px 18px; border-radius: 999px; border: 2.5px solid #2B3A6B; background: #FFFFFF">log in</a>
+<a href="Login.dc.html" style="text-decoration: none; font-weight: 800; font-size: 15px; padding: 10px 18px; border-radius: 999px; border: 2.5px solid #2B3A6B; background: #F4A6C6; box-shadow: 3px 3px 0 #9DB6EC">start blooming</a>
+</div>
+</header>
+
+<div style="position: relative; max-width: 1120px; margin: 0 auto; background: #F4A6C6; border-radius: 52px; padding: 14px; box-shadow: 0 0 0 3px #FFFFFF, 8px 10px 0 #9DB6EC">
+<span style="position: absolute; left: -11px; top: 150px; width: 12px; height: 74px; border-radius: 8px 0 0 8px; background: #F4A6C6"></span>
+<span style="position: absolute; right: -11px; top: 220px; width: 12px; height: 96px; border-radius: 0 8px 8px 0; background: #F4A6C6"></span>
+<div class="idots" style="border-radius: 40px; border: 3px solid #FFFFFF; padding: 40px 40px 70px; display: flex; flex-direction: column; gap: 46px; position: relative">
+
+<section style="display: flex; flex-wrap: wrap; align-items: center; gap: 36px">
+<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 16px">
+<span style="align-self: flex-start; display: flex; align-items: center; gap: 8px; background: #FFFFFF; border: 2.5px solid #2B3A6B; border-radius: 999px; padding: 2px 16px 2px 6px; font-weight: 800; font-size: 14px; letter-spacing: 1px"><span style="width: 22px; height: 22px; border-radius: 50%; background: #F4A6C6; border: 2px solid #2B3A6B"></span>HABIT TRACKER ♡ FOR SOFT GIRLS</span>
+<h1 style="margin: 0; font-family: 'Cherry Bomb One', sans-serif; font-weight: 400; font-size: 66px; line-height: 1.02; color: #2B3A6B">grow cute little habits, <span style="color: #C93A72">one day at a time</span></h1>
+<p style="margin: 0; font-size: 19px; font-weight: 600; max-width: 520px">bloom keeps your habits in one sweet checklist, nudges you with gentle reminders, and fills a GitHub-style streak garden with pink every day you show up.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px">
+<a href="Login.dc.html" style="text-decoration: none; font-weight: 800; font-size: 18px; padding: 14px 26px; border-radius: 999px; border: 2.5px solid #2B3A6B; background: #F4A6C6; box-shadow: 4px 4px 0 #9DB6EC">start my streak ✦</a>
+<a href="Today.dc.html" style="text-decoration: none; font-weight: 800; font-size: 18px; padding: 14px 26px; border-radius: 999px; border: 2.5px solid #2B3A6B; background: #CFE0FF; box-shadow: 4px 4px 0 #F4A6C6">peek inside</a>
+</div>
+<p style="margin: 0; font-family: 'Pixelify Sans', sans-serif; font-size: 14px; color: #8A2552">free to start · works on your phone and laptop</p>
+</div>
+
+<div style="flex: 1 1 340px; display: flex; justify-content: center; position: relative">
+<svg width="34" height="34" viewBox="0 0 24 24" style="position: absolute; left: 6%; top: 10px" aria-hidden="true"><path d="M12 2l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 16.3l-5.8 3.2 1.4-6.4L2.7 8.7l6.5-.7z" fill="#FFE6A8" stroke="#2B3A6B" stroke-width="1.6" stroke-linejoin="round"/></svg>
+<div style="width: 320px; background: #FBD3E3; border-radius: 36px; padding: 10px; box-shadow: 0 0 0 3px #F4A6C6, 6px 8px 0 #9DB6EC; transform: rotate(2deg)">
+<div style="border-radius: 28px; border: 3px solid #F4A6C6; background: #FFF4F8; padding: 16px; display: flex; flex-direction: column; gap: 10px; color: #6B1F45">
+<div style="display: flex; align-items: center; gap: 12px; position: relative">
+<div style="width: 86px; border: 3px solid #F4A6C6; border-radius: 18px; background: #FFFFFF; padding: 4px 0; display: flex; flex-direction: column; align-items: center"><span style="font-weight: 800; font-size: 12px; color: #B02E63">Thursday</span><span style="font-family: 'Cherry Bomb One', sans-serif; font-size: 18px; color: #FFFFFF; background: #C93A72; border-radius: 999px; padding: 0 12px; line-height: 1.35">26</span><span style="font-weight: 800; font-size: 12px; color: #B02E63">November</span></div>
+<span style="font-family: 'Cherry Bomb One', sans-serif; font-size: 30px; color: #C93A72">today</span>
+<svg width="58" height="54" viewBox="0 0 74 70" style="position: absolute; right: -8px; top: -16px" role="img" aria-label="Mochi the bunny"><ellipse cx="26" cy="20" rx="8" ry="19" fill="#FFFFFF" stroke="#6B1F45" stroke-width="2.5" transform="rotate(-10 26 20)"/><ellipse cx="48" cy="20" rx="8" ry="19" fill="#FFFFFF" stroke="#6B1F45" stroke-width="2.5" transform="rotate(10 48 20)"/><ellipse cx="37" cy="50" rx="30" ry="20" fill="#FFFFFF" stroke="#6B1F45" stroke-width="2.5"/><circle cx="28" cy="47" r="2.6" fill="#6B1F45"/><circle cx="46" cy="47" r="2.6" fill="#6B1F45"/><ellipse cx="21" cy="54" rx="5" ry="3" fill="#F7BCD3"/><ellipse cx="53" cy="54" rx="5" ry="3" fill="#F7BCD3"/><path d="M34 53q1.5 2.5 3 0q1.5 2.5 3 0" fill="none" stroke="#6B1F45" stroke-width="2" stroke-linecap="round"/></svg>
+</div>
+<div style="height: 18px; border-radius: 999px; background: #FFF8DC; border: 2.5px solid #FBE7A6; overflow: hidden"><div style="height: 100%; width: {{pct}}; background: #FFE08A"></div></div>
+<sc-for list="{{habits}}" as="h" hint-placeholder-count="4">
+<button onClick="{{h.toggle}}" aria-pressed="{{h.done}}" style="display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 3px solid {{h.border}}; background: {{h.bg}}; color: #6B1F45; text-align: left"><span style="flex: none; width: 20px; height: 20px; border-radius: 50%; border: 2.5px solid {{h.ring}}; background: {{h.box}}"></span><span style="flex: 1; font-weight: 800; font-size: 15px; text-decoration: {{h.strike}}">{{h.name}}</span></button>
+</sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<section id="features" style="display: flex; flex-direction: column; gap: 18px">
+<div style="align-self: center; display: flex; align-items: center; gap: 12px; background: #FFFFFF; border: 2.5px solid #2B3A6B; border-radius: 999px; padding: 6px 28px 6px 10px; box-shadow: 4px 4px 0 #CFE0FF"><span style="width: 40px; height: 32px; border-radius: 9px; background: #F4A6C6; border: 2.5px solid #2B3A6B"></span><h2 style="margin: 0; font-weight: 800; font-size: 20px; letter-spacing: 1.5px">WHAT'S INSIDE!!</h2></div>
+<div style="display: flex; flex-wrap: wrap; gap: 18px">
+<sc-for list="{{features}}" as="f" hint-placeholder-count="3">
+<div style="flex: 1 1 280px; position: relative; overflow: hidden; background: #FFFFFF; border: 2.5px solid #A9BFEF; border-radius: 28px; padding: 22px 22px 40px">
+<svg width="30" height="44" viewBox="0 0 34 50" style="position: absolute; right: 22px; top: -3px" aria-hidden="true"><path d="M2 0h30v48L17 37 2 48z" fill="{{f.ribbon}}" stroke="#2B3A6B" stroke-width="2"/></svg>
+<span style="display: inline-block; border: 2.5px solid #2B3A6B; border-radius: 999px; padding: 0 14px; font-weight: 800; font-size: 14px">{{f.pill}}</span>
+<h3 style="margin: 10px 0 6px; font-family: 'Cherry Bomb One', sans-serif; font-weight: 400; font-size: 28px; line-height: 1.1">{{f.title}}</h3>
+<p style="margin: 0; font-size: 16px; font-weight: 600; color: #3E5199">{{f.body}}</p>
+<div style="position: absolute; left: 22px; right: 22px; bottom: 0; display: flex; gap: 8px"><span style="flex: 1; height: 12px; border-radius: 12px 12px 0 0; background: #DCE7FF"></span><span style="flex: 1; height: 12px; border-radius: 12px 12px 0 0; background: #DCE7FF"></span><span style="flex: 1; height: 12px; border-radius: 12px 12px 0 0; background: #DCE7FF"></span></div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section id="garden" class="sky" style="position: relative; overflow: hidden; border-radius: 30px; border: 3px solid #FFFFFF; box-shadow: 0 0 0 2.5px #A9BFEF; padding: 26px 28px 30px; color: #FFFFFF; display: flex; flex-wrap: wrap; align-items: center; gap: 22px 34px">
+<span style="position: absolute; right: 20px; top: 20px; width: 64px; height: 30px; border-radius: 999px; background: #F4A6C6; border: 2.5px solid #FFFFFF; display: flex; justify-content: flex-end; align-items: center; padding: 0 4px; box-sizing: border-box"><span style="width: 18px; height: 18px; border-radius: 50%; background: #FFFFFF"></span></span>
+<div style="flex: 1 1 280px">
+<p style="margin: 0; font-family: 'Pixelify Sans', sans-serif; font-weight: 600; font-size: 46px; line-height: 1; text-shadow: 3px 3px 0 #4E6CC4">streak garden</p>
+<p style="margin: 12px 0 0; display: inline-block; background: #FFFFFF; color: #2B3A6B; border-radius: 16px; padding: 6px 14px; font-weight: 800; font-size: 15px; max-width: 360px">every square is a day. the more habits you finish, the pinker it blooms ✿</p>
+</div>
+<div role="img" aria-label="Example streak garden of 18 weeks" style="flex: none; background: #FFFFFF; border-radius: 20px; padding: 14px; display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 14px); grid-auto-columns: 14px; gap: 4px">
+<sc-for list="{{cells}}" as="c" hint-placeholder-count="40"><span style="border-radius: 4px; background: {{c.color}}"></span></sc-for>
+</div>
+<svg width="140" height="60" viewBox="0 0 60 26" style="position: absolute; left: 34%; bottom: -8px" aria-hidden="true"><path d="M8 26h46a8 8 0 0 0-2-14 10 10 0 0 0-18-6 9 9 0 0 0-16 4 8 8 0 0 0-10 16z" fill="#FFFFFF"/></svg>
+</section>
+
+<section id="how" style="display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; text-align: center; font-family: 'Cherry Bomb One', sans-serif; font-weight: 400; font-size: 40px">how it works</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+<div style="background: #FFF4F8; border: 3px solid #F4A6C6; border-radius: 28px; padding: 20px; color: #6B1F45"><span style="font-family: 'Cherry Bomb One', sans-serif; font-size: 22px; color: #FFFFFF; background: #C93A72; border-radius: 999px; padding: 0 14px">1</span><h3 style="margin: 10px 0 4px; font-weight: 800; font-size: 20px">plant a habit</h3><p style="margin: 0; font-size: 15px; font-weight: 600">pick from cute starters (water, skincare, journaling) or write your own.</p></div>
+<div style="background: #FFF4F8; border: 3px solid #F4A6C6; border-radius: 28px; padding: 20px; color: #6B1F45"><span style="font-family: 'Cherry Bomb One', sans-serif; font-size: 22px; color: #FFFFFF; background: #C93A72; border-radius: 999px; padding: 0 14px">2</span><h3 style="margin: 10px 0 4px; font-weight: 800; font-size: 20px">get a gentle nudge</h3><p style="margin: 0; font-size: 15px; font-weight: 600">set a time and bloom reminds you like a bestie, never like a boss.</p></div>
+<div style="background: #FFF4F8; border: 3px solid #F4A6C6; border-radius: 28px; padding: 20px; color: #6B1F45"><span style="font-family: 'Cherry Bomb One', sans-serif; font-size: 22px; color: #FFFFFF; background: #C93A72; border-radius: 999px; padding: 0 14px">3</span><h3 style="margin: 10px 0 4px; font-weight: 800; font-size: 20px">watch it bloom</h3><p style="margin: 0; font-size: 15px; font-weight: 600">tick it off, keep your streak, and earn sprout, bud and full-bloom badges.</p></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px">
+<span style="font-weight: 800; font-size: 14px; background: #F4A6C6; color: #5C1838; border: 2px solid #FFFFFF; box-shadow: 0 0 0 1.5px #E38AB0; border-radius: 999px; padding: 2px 14px">skincare</span>
+<span style="font-weight: 800; font-size: 14px; background: #CFE0FF; color: #1F336B; border: 2px solid #FFFFFF; box-shadow: 0 0 0 1.5px #8FA8E8; border-radius: 999px; padding: 2px 14px">hydration</span>
+<span style="font-weight: 800; font-size: 14px; background: #FFF1CC; color: #6A4A00; border: 2px solid #FFFFFF; box-shadow: 0 0 0 1.5px #EBCB72; border-radius: 999px; padding: 2px 14px">study</span>
+<span style="font-weight: 800; font-size: 14px; background: #F4A6C6; color: #5C1838; border: 2px solid #FFFFFF; box-shadow: 0 0 0 1.5px #E38AB0; border-radius: 999px; padding: 2px 14px">journaling</span>
+<span style="font-weight: 800; font-size: 14px; background: #CFE0FF; color: #1F336B; border: 2px solid #FFFFFF; box-shadow: 0 0 0 1.5px #8FA8E8; border-radius: 999px; padding: 2px 14px">pilates</span>
+<span style="font-weight: 800; font-size: 14px; background: #FFF1CC; color: #6A4A00; border: 2px solid #FFFFFF; box-shadow: 0 0 0 1.5px #EBCB72; border-radius: 999px; padding: 2px 14px">reading</span>
+</div>
+</section>
+
+<section style="background: #FFFFFF; border: 2.5px solid #A9BFEF; border-radius: 30px; padding: 30px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px">
+<div>
+<h2 style="margin: 0; font-family: 'Cherry Bomb One', sans-serif; font-weight: 400; font-size: 38px; line-height: 1.1">ready to bloom, babe?</h2>
+<p style="margin: 6px 0 0; font-size: 17px; font-weight: 600; color: #3E5199">your first habit takes less than a minute to plant.</p>
+</div>
+<a href="Login.dc.html" style="text-decoration: none; font-weight: 800; font-size: 18px; padding: 14px 28px; border-radius: 999px; border: 2.5px solid #2B3A6B; background: #F4A6C6; box-shadow: 4px 4px 0 #9DB6EC">create my account ♡</a>
+</section>
+
+<footer style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-weight: 800; font-size: 13px; letter-spacing: .5px"><span>♡ ✿ ☁ BLOOM · 2026</span><span>[YOUR SOCIALS HERE]</span></footer>
+<span style="position: absolute; left: 50%; bottom: -3px; transform: translateX(-50%); width: 150px; height: 46px; border-radius: 75px 75px 0 0; background: #FFFFFF; display: flex; justify-content: center; padding-top: 10px; box-sizing: border-box"><svg width="26" height="22" viewBox="0 0 24 21" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.6-9.2C.9 7.3 3.2 3.5 6.9 3.5c2.1 0 3.6 1.2 5.1 3 1.5-1.8 3-3 5.1-3 3.7 0 6 3.8 4.5 7.3C19.5 15.4 12 20 12 20z" fill="#F4A6C6" stroke="#2B3A6B" stroke-width="1.6"/></svg></span>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2100}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { done: { a: true, b: true, c: false, d: false } }; }
+  renderVals() {
+    const d = this.state.done;
+    const habits = [['a','drink 8 glasses'],['b','skincare routine'],['c','gratitude journal'],['d','read 20 pages']].map(([id,name]) => ({ name, done: !!d[id],
+      bg: d[id] ? '#FFE0EC' : '#FFFFFF', border: d[id] ? '#F28DB4' : '#FBD3E3', ring: d[id] ? '#C93A72' : '#F4A6C6', box: d[id] ? '#C93A72' : '#FFFFFF', strike: d[id] ? 'line-through' : 'none',
+      toggle: () => this.setState({ done: { ...this.state.done, [id]: !this.state.done[id] } }) }));
+    const n = habits.filter(h => h.done).length;
+    const pal = ['#EEF3FF','#F7BCD3','#F28DB4','#DB4F88','#9E2A5A'];
+    const cells = [];
+    for (let i = 0; i < 126; i++) { const v = Math.abs(Math.sin(i * 7.31) * 9137.17) % 1; cells.push({ color: pal[v < .15 ? 0 : v < .38 ? 1 : v < .62 ? 2 : v < .85 ? 3 : 4] }); }
+    const features = [
+      { pill: 'today', title: 'a sweet checklist', body: 'all your habits on one page. tap to check off and watch your progress bar fill with butter yellow.', ribbon: '#F4A6C6' },
+      { pill: 'reminders', title: 'bestie reminders', body: '"drink water, babe ♡" — gentle nudges at the times you pick, with snooze and quiet hours.', ribbon: '#CFE0FF' },
+      { pill: 'streaks', title: 'streaks & badges', body: 'a year-long streak garden, streak freezes for rest days, and milestone badges at 7, 30 and 100 days.', ribbon: '#F4A6C6' }
+    ];
+    return { habits, pct: (n / 4 * 100) + '%', cells, features };
+  }
+}
+</script>
+</body>
+</html>

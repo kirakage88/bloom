@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bloom components</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&amp;family=Cherry+Bomb+One&amp;family=Pixelify+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;line-height:1.3}
+button,input{font-family:inherit}
+button{cursor:pointer}
+input::placeholder{color:#8C6A7C}
+</style>
+</helmet>
+<div style="width: 1200px; height: 820px; box-sizing: border-box; padding: 28px 36px; font-family: 'Baloo 2', sans-serif; color: #2B3A6B; background-color: #F2F7FF; background-image: radial-gradient(#D9E5FF 1.5px, transparent 1.5px); background-size: 20px 20px; display: grid; grid-template-columns: 1.05fr 1fr 1fr; gap: 22px">
+
+<section aria-label="To-do card" style="background: #FBD3E3; border-radius: 40px; padding: 12px; box-shadow: 0 0 0 3px #F4A6C6">
+<div style="height: 100%; box-sizing: border-box; border-radius: 30px; border: 3px solid #F4A6C6; background: #FFF4F8; padding: 18px; display: flex; flex-direction: column; gap: 12px; color: #6B1F45">
+<div style="display: flex; gap: 14px; align-items: center; position: relative">
+<div style="flex: none; width: 108px; border: 3px solid #F4A6C6; border-radius: 22px; background: #FFFFFF; padding: 8px 0; display: flex; flex-direction: column; align-items: center; gap: 2px">
+<span style="font-weight: 800; font-size: 14px; color: #B02E63">Wednesday</span>
+<span style="font-family: 'Cherry Bomb One', sans-serif; font-size: 22px; color: #FFFFFF; background: #C93A72; border-radius: 999px; padding: 0 16px; line-height: 1.35">26</span>
+<span style="font-weight: 800; font-size: 14px; color: #B02E63">November</span>
+</div>
+<h2 style="margin: 0; font-family: 'Cherry Bomb One', sans-serif; font-weight: 400; font-size: 40px; line-height: 1; color: #C93A72">habits</h2>
+<svg width="74" height="70" viewBox="0 0 74 70" style="position: absolute; right: -4px; top: -10px" role="img" aria-label="Mochi the bunny peeking">
+<ellipse cx="26" cy="20" rx="8" ry="19" fill="#FFFFFF" stroke="#6B1F45" stroke-width="2.5" transform="rotate(-10 26 20)"/>
+<ellipse cx="48" cy="20" rx="8" ry="19" fill="#FFFFFF" stroke="#6B1F45" stroke-width="2.5" transform="rotate(10 48 20)"/>
+<ellipse cx="37" cy="50" rx="30" ry="20" fill="#FFFFFF" stroke="#6B1F45" stroke-width="2.5"/>
+<circle cx="28" cy="47" r="2.6" fill="#6B1F45"/><circle cx="46" cy="47" r="2.6" fill="#6B1F45"/>
+<ellipse cx="21" cy="54" rx="5" ry="3" fill="#F7BCD3"/><ellipse cx="53" cy="54" rx="5" ry="3" fill="#F7BCD3"/>
+<path d="M34 53q1.5 2.5 3 0q1.5 2.5 3 0" fill="none" stroke="#6B1F45" stroke-width="2" stroke-linecap="round"/>
+</svg>
+</div>
+<p style="margin: 4px 0 0; font-family: 'Cherry Bomb One', sans-serif; font-size: 26px; color: #C93A72; line-height: 1">progress</p>
+<div style="height: 22px; border-radius: 999px; background: #FFF8DC; border: 2.5px solid #FBE7A6; overflow: hidden"><div style="height: 100%; width: {{pct}}; background: #FFE08A; border-radius: 999px"></div></div>
+<p style="margin: -6px 0 0; align-self: flex-end; font-weight: 800; font-size: 14px; color: #B02E63">{{doneCount}}/3 done</p>
+<div style="display: flex; gap: 10px; align-items: center">
+<label for="nt" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">new habit</label>
+<input id="nt" placeholder="write a habit ˚✿" style="flex: 1; min-width: 0; min-height: 46px; border-radius: 999px; border: 3px solid #F4A6C6; background: #FFFFFF; padding: 0 18px; font-size: 16px; font-weight: 700; color: #6B1F45">
+<button aria-label="Add habit" style="flex: none; width: 50px; height: 50px; border-radius: 50%; border: 3px solid #FFFFFF; background: #C93A72; box-shadow: 0 0 0 2.5px #F4A6C6; color: #FFFFFF; font-size: 26px; font-weight: 800; line-height: 1">+</button>
+</div>
+<sc-for list="{{tasks}}" as="t" hint-placeholder-count="3">
+<button onClick="{{t.toggle}}" aria-pressed="{{t.done}}" style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 16px; border-radius: 999px; border: 3px solid {{t.border}}; background: {{t.bg}}; color: #6B1F45; text-align: left">
+<span style="flex: none; width: 24px; height: 24px; border-radius: 50%; border: 2.5px solid {{t.ring}}; background: {{t.box}}; display: flex; align-items: center; justify-content: center"><sc-if value="{{t.done}}" hint-placeholder-val="{{false}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></sc-if></span>
+<span style="flex: 1; font-weight: 800; font-size: 16px; text-decoration: {{t.strike}}">{{t.name}}</span>
+<span style="font-family: 'Pixelify Sans', sans-serif; font-size: 13px; color: #8A2552">♡ {{t.streak}}</span>
+</button>
+</sc-for>
+</div>
+</section>
+
+<div style="display: flex; flex-direction: column; gap: 18px">
+<section style="position: relative; overflow: hidden; background: #FFFFFF; border: 2.5px solid #A9BFEF; border-radius: 28px; padding: 18px 20px 34px">
+<svg width="32" height="46" viewBox="0 0 34 50" style="position: absolute; right: 22px; top: -3px" aria-hidden="true"><path d="M2 0h30v48L17 37 2 48z" fill="#F4A6C6" stroke="#2B3A6B" stroke-width="2"/></svg>
+<span style="display: inline-block; border: 2.5px solid #2B3A6B; border-radius: 999px; padding: 0 16px; font-weight: 800; font-size: 15px">tue</span>
+<h2 style="margin: 8px 0 0; font-family: 'Cherry Bomb One', sans-serif; font-weight: 400; font-size: 26px; line-height: 1.1">schedule card</h2>
+<p style="margin: 2px 0 12px; font-weight: 700; font-size: 15px; color: #4A63B8">day pill · title · subheading · times</p>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<span style="font-weight: 800; font-size: 13px; background: #F4A6C6; color: #5C1838; border: 2px solid #FFFFFF; box-shadow: 0 0 0 1.5px #E38AB0; border-radius: 999px; padding: 1px 12px">8AM</span>
+<span style="font-weight: 800; font-size: 13px; background: #CFE0FF; color: #1F336B; border: 2px solid #FFFFFF; box-shadow: 0 0 0 1.5px #8FA8E8; border-radius: 999px; padding: 1px 12px">9PM</span>
+<span style="font-weight: 800; font-size: 13px; background: #FFF1CC; color: #6A4A00; border: 2px solid #FFFFFF; box-shadow: 0 0 0 1.5px #EBCB72; border-radius: 999px; padding: 1px 12px">any time</span>
+</div>
+<div style="position: absolute; left: 22px; right: 22px; bottom: 0; display: flex; gap: 8px"><span style="flex: 1; height: 12px; border-radius: 12px 12px 0 0; background: #DCE7FF"></span><span style="flex: 1; height: 12px; border-radius: 12px 12px 0 0; background: #DCE7FF"></span><span style="flex: 1; height: 12px; border-radius: 12px 12px 0 0; background: #DCE7FF"></span><span style="flex: 1; height: 12px; border-radius: 12px 12px 0 0; background: #DCE7FF"></span></div>
+</section>
+
+<section style="background: #FFFFFF; border: 2.5px solid #A9BFEF; border-radius: 28px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: 'Pixelify Sans', sans-serif; font-weight: 600; font-size: 14px; color: #8A2552">TOGGLES (tap)</h2>
+<div style="display: flex; align-items: center; gap: 12px">
+<button onClick="{{flip}}" aria-label="Water reminder" aria-pressed="{{on}}" style="width: 64px; height: 34px; border-radius: 999px; border: 3px solid #FFFFFF; box-shadow: 0 0 0 2px {{ring}}; background: {{track}}; padding: 0 4px; display: flex; align-items: center; justify-content: {{align}}"><span style="width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF"></span></button>
+<span style="font-weight: 800; font-size: 15px">{{onLabel}}</span>
+</div>
+<h2 style="margin: 4px 0 0; font-family: 'Pixelify Sans', sans-serif; font-weight: 600; font-size: 14px; color: #8A2552">NAV PILL</h2>
+<nav aria-label="Example" style="align-self: flex-start; display: flex; gap: 4px; background: #FFFFFF; border: 2.5px solid #2B3A6B; border-radius: 999px; padding: 4px; box-shadow: 3px 3px 0 #9DB6EC">
+<a href="#" style="text-decoration: none; font-weight: 800; font-size: 14px; padding: 6px 14px; border-radius: 999px; background: #F4A6C6; color: #5C1838">today</a>
+<a href="#" style="text-decoration: none; font-weight: 700; font-size: 14px; padding: 6px 14px; border-radius: 999px; color: #2B3A6B">streaks</a>
+<a href="#" style="text-decoration: none; font-weight: 700; font-size: 14px; padding: 6px 14px; border-radius: 999px; color: #2B3A6B">week</a>
+</nav>
+<h2 style="margin: 4px 0 0; font-family: 'Pixelify Sans', sans-serif; font-weight: 600; font-size: 14px; color: #8A2552">HEADER PILL</h2>
+<div style="align-self: flex-start; display: flex; align-items: center; gap: 10px; background: #FFFFFF; border: 2.5px solid #2B3A6B; border-radius: 999px; padding: 5px 22px 5px 8px">
+<span style="width: 34px; height: 28px; border-radius: 8px; background: #F4A6C6; border: 2px solid #2B3A6B"></span>
+<span style="font-weight: 800; font-size: 16px; letter-spacing: 1px">MY HABITS!!</span>
+</div>
+</section>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 18px">
+<section style="position: relative; overflow: hidden; min-height: 200px; border-radius: 28px; border: 3px solid #FFFFFF; box-shadow: 0 0 0 2.5px #A9BFEF; background-color: #7C98E4; background-image: conic-gradient(rgba(255,255,255,.13) 25%, transparent 0 50%, rgba(255,255,255,.13) 0 75%, transparent 0), linear-gradient(180deg, #A3BAF2, #6584D8); background-size: 44px 44px, 100% 100%; padding: 20px; color: #FFFFFF">
+<span style="position: absolute; right: 16px; top: 16px; width: 60px; height: 28px; border-radius: 999px; background: #F4A6C6; border: 2.5px solid #FFFFFF; display: flex; justify-content: flex-end; align-items: center; padding: 0 4px; box-sizing: border-box"><span style="width: 16px; height: 16px; border-radius: 50%; background: #FFFFFF"></span></span>
+<svg width="20" height="20" viewBox="0 0 24 24" style="position: absolute; left: 24px; top: 22px" aria-hidden="true"><path d="M12 2l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 16.3l-5.8 3.2 1.4-6.4L2.7 8.7l6.5-.7z" fill="#FFE6A8" stroke="#2B3A6B" stroke-width="1.6" stroke-linejoin="round"/></svg>
+<p style="margin: 48px 0 0; font-family: 'Pixelify Sans', sans-serif; font-weight: 600; font-size: 40px; line-height: 1; text-shadow: 3px 3px 0 #4E6CC4">23 days</p>
+<p style="margin: 8px 0 0; display: inline-block; background: #FFFFFF; color: #2B3A6B; border-radius: 999px; padding: 2px 12px; font-weight: 800; font-size: 13px">sky card · streaks & rest days</p>
+<p style="margin: 0; position: absolute; right: 20px; bottom: 18px; font-family: 'Pixelify Sans', sans-serif; font-size: 24px">^ ᴗ ^</p>
+<svg width="100" height="44" viewBox="0 0 60 26" style="position: absolute; left: 90px; bottom: -6px" aria-hidden="true"><path d="M8 26h46a8 8 0 0 0-2-14 10 10 0 0 0-18-6 9 9 0 0 0-16 4 8 8 0 0 0-10 16z" fill="#FFFFFF"/></svg>
+</section>
+
+<section style="background: #FFFFFF; border: 2.5px solid #A9BFEF; border-radius: 28px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: 'Pixelify Sans', sans-serif; font-weight: 600; font-size: 14px; color: #8A2552">BUTTONS</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<button style="min-height: 46px; padding: 0 20px; border-radius: 999px; border: 2.5px solid #2B3A6B; background: #F4A6C6; color: #2B3A6B; font-weight: 800; font-size: 16px; box-shadow: 3px 3px 0 #9DB6EC">+ add habit</button>
+<button style="min-height: 46px; padding: 0 20px; border-radius: 999px; border: 2.5px solid #2B3A6B; background: #CFE0FF; color: #2B3A6B; font-weight: 800; font-size: 16px; box-shadow: 3px 3px 0 #F4A6C6">see streaks</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<button style="min-height: 46px; padding: 0 20px; border-radius: 999px; border: 2.5px dashed #A9BFEF; background: #F7FAFF; color: #2B3A6B; font-weight: 800; font-size: 16px">skip today</button>
+<button style="min-height: 46px; padding: 0 18px; border-radius: 999px; border: 3px solid #FFFFFF; box-shadow: 0 0 0 2.5px #F4A6C6; background: #C93A72; color: #FFFFFF; font-weight: 800; font-size: 16px">done ♡</button>
+</div>
+<h2 style="margin: 4px 0 0; font-family: 'Pixelify Sans', sans-serif; font-weight: 600; font-size: 14px; color: #8A2552">PROGRESS BANNER</h2>
+<div style="height: 20px; border-radius: 999px; background: #FFF8DC; border: 2.5px solid #FBE7A6; overflow: hidden"><div style="height: 100%; width: 66%; background: #FFE08A"></div></div>
+<p style="margin: -4px 0 0; font-weight: 800; font-size: 14px">4/6 bloomed · butter-yellow fill on both themes</p>
+</section>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":820}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { done: { a: true, b: false, c: false }, on: true }; }
+  renderVals() {
+    const d = this.state.done;
+    const T = [['a','drink water',23],['b','skincare',41],['c','journal',12]];
+    const tasks = T.map(([id,name,s]) => ({ name, done: !!d[id], streak: s + (d[id] ? 1 : 0),
+      bg: d[id] ? '#FFE0EC' : '#FFFFFF', border: d[id] ? '#F28DB4' : '#FBD3E3', ring: d[id] ? '#C93A72' : '#F4A6C6', box: d[id] ? '#C93A72' : '#FFFFFF', strike: d[id] ? 'line-through' : 'none',
+      toggle: () => this.setState({ done: { ...this.state.done, [id]: !this.state.done[id] } }) }));
+    const doneCount = tasks.filter(t => t.done).length;
+    const on = this.state.on;
+    return { tasks, doneCount, pct: Math.round(doneCount / 3 * 100) + '%', on,
+      track: on ? '#F4A6C6' : '#C9D3EE', ring: on ? '#E38AB0' : '#A9BFEF', align: on ? 'flex-end' : 'flex-start', onLabel: on ? 'reminder on ♡' : 'reminder off',
+      flip: () => this.setState({ on: !this.state.on }) };
+  }
+}
+</script>
+</body>
+</html>

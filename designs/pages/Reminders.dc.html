@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bloom reminders</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&amp;family=Cherry+Bomb+One&amp;family=Pixelify+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;line-height:1.3;background:#CFE0FF}
+a{color:#2B3A6B}a:hover{color:#B02E63}
+button,input,select,textarea{font-family:inherit}button{cursor:pointer}
+input::placeholder,textarea::placeholder{color:#8C6A7C}
+.dots{background-color:#CFE0FF;background-image:radial-gradient(#FFFFFF 1.6px,transparent 1.6px);background-size:26px 26px}
+.idots{background-color:#F2F7FF;background-image:radial-gradient(#D9E5FF 1.5px,transparent 1.5px);background-size:20px 20px}
+.sky{background-color:#7C98E4;background-image:conic-gradient(rgba(255,255,255,.13) 25%,transparent 0 50%,rgba(255,255,255,.13) 0 75%,transparent 0),linear-gradient(180deg,#A3BAF2,#6584D8);background-size:44px 44px,100% 100%}
+</style>
+</helmet>
+<div class="dots" style="position: relative; overflow: hidden; min-height: 100vh; box-sizing: border-box; padding: 24px 20px 56px; font-family: 'Baloo 2', sans-serif; color: #2B3A6B">
+<svg width="86" height="70" viewBox="0 0 22 18" style="position: absolute; left: 2%; top: 220px" aria-hidden="true"><path d="M1 3a2 2 0 0 1 2-2h5l2 2.5h9a2 2 0 0 1 2 2V15a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z" fill="#FFFFFF" stroke="#7F9BE0" stroke-width="1"/></svg>
+<svg width="70" height="58" viewBox="0 0 22 18" style="position: absolute; right: 3%; top: 520px" aria-hidden="true"><path d="M1 3a2 2 0 0 1 2-2h5l2 2.5h9a2 2 0 0 1 2 2V15a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z" fill="#FFFFFF" stroke="#7F9BE0" stroke-width="1"/></svg>
+<svg width="26" height="26" viewBox="0 0 24 24" style="position: absolute; left: 6%; top: 130px" aria-hidden="true"><path d="M12 2l10 10-10 10L2 12z" fill="none" stroke="#FFFFFF" stroke-width="2.5"/></svg>
+<div style="position: absolute; left: 0; top: 820px; width: 36px; height: 108px; background-image: conic-gradient(#FFFFFF 25%, transparent 0 50%, #FFFFFF 0 75%, transparent 0); background-size: 36px 36px; opacity: .8"></div>
+<div style="position: relative; margin-bottom: 18px"><dc-import name="Header" active="reminders" hint-size="100%,72px"></dc-import></div>
+<div style="position: relative; max-width: 1120px; margin: 0 auto; background: #F4A6C6; border-radius: 52px; padding: 14px; box-shadow: 0 0 0 3px #FFFFFF, 8px 10px 0 #9DB6EC">
+<span style="position: absolute; left: -11px; top: 150px; width: 12px; height: 74px; border-radius: 8px 0 0 8px; background: #F4A6C6"></span>
+<span style="position: absolute; right: -11px; top: 200px; width: 12px; height: 96px; border-radius: 0 8px 8px 0; background: #F4A6C6"></span>
+<div class="idots" style="border-radius: 40px; border: 3px solid #FFFFFF; padding: 24px 26px 64px; display: flex; flex-direction: column; gap: 20px; position: relative">
+<div style="align-self: center; display: flex; align-items: center; gap: 14px; background: #FFFFFF; border: 2.5px solid #2B3A6B; border-radius: 999px; padding: 8px 34px 8px 12px; box-shadow: 4px 4px 0 #CFE0FF">
+<span style="width: 46px; height: 36px; border-radius: 10px; background: #F4A6C6; border: 2.5px solid #2B3A6B; display: flex; align-items: center; justify-content: center"><svg width="20" height="18" viewBox="0 0 24 21" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.6-9.2C.9 7.3 3.2 3.5 6.9 3.5c2.1 0 3.6 1.2 5.1 3 1.5-1.8 3-3 5.1-3 3.7 0 6 3.8 4.5 7.3C19.5 15.4 12 20 12 20z" fill="#FFFFFF" stroke="#2B3A6B" stroke-width="2"/></svg></span>
+<h1 style="margin: 0; font-weight: 800; font-size: 22px; letter-spacing: 1.5px">REMINDERS!!</h1>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
+<div style="flex: 999 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+<section style="position: relative; overflow: hidden; background: #FFFFFF; border: 2.5px solid #A9BFEF; border-radius: 28px; padding: 18px 20px 34px">
+<svg width="30" height="44" viewBox="0 0 34 50" style="position: absolute; right: 22px; top: -3px" aria-hidden="true"><path d="M2 0h30v48L17 37 2 48z" fill="{{g.ribbon}}" stroke="#2B3A6B" stroke-width="2"/></svg>
+<span style="display: inline-block; border: 2.5px solid #2B3A6B; border-radius: 999px; padding: 0 14px; font-weight: 800; font-size: 14px">{{g.pill}}</span>
+<h2 style="margin: 6px 0 6px; font-family: 'Cherry Bomb One', sans-serif; font-weight: 400; font-size: 26px; line-height: 1.1">{{g.title}}</h2>
+<sc-for list="{{g.items}}" as="r" hint-placeholder-count="2">
+<div style="display: flex; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 2px dotted #DCE7FF">
+<span style="flex: none; min-width: 70px; text-align: center; font-weight: 800; font-size: 13px; background: {{r.chip}}; color: {{r.chipText}}; border: 2px solid #FFFFFF; box-shadow: 0 0 0 1.5px {{r.chipRing}}; border-radius: 999px; padding: 1px 8px">{{r.time}}</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-weight: 800; font-size: 16px">{{r.title}}</span><span style="font-size: 14px; font-weight: 600; color: #3E5199">“{{r.msg}}” · {{r.repeat}}</span></span>
+<button onClick="{{r.toggle}}" aria-label="{{r.title}} reminder" aria-pressed="{{r.on}}" style="flex: none; width: 58px; height: 32px; border-radius: 999px; border: 3px solid #FFFFFF; box-shadow: 0 0 0 2px {{r.ring}}; background: {{r.track}}; padding: 0 3px; display: flex; align-items: center; justify-content: {{r.align}}"><span style="width: 21px; height: 21px; border-radius: 50%; background: #FFFFFF"></span></button>
+</div>
+</sc-for>
+<div style="position: absolute; left: 22px; right: 22px; bottom: 0; display: flex; gap: 8px"><span style="flex: 1; height: 12px; border-radius: 12px 12px 0 0; background: #DCE7FF"></span><span style="flex: 1; height: 12px; border-radius: 12px 12px 0 0; background: #DCE7FF"></span><span style="flex: 1; height: 12px; border-radius: 12px 12px 0 0; background: #DCE7FF"></span><span style="flex: 1; height: 12px; border-radius: 12px 12px 0 0; background: #DCE7FF"></span></div>
+</section>
+</sc-for>
+</div>
+
+<aside style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 18px">
+<section class="sky" style="position: relative; overflow: hidden; min-height: 200px; border-radius: 28px; border: 3px solid #FFFFFF; box-shadow: 0 0 0 2.5px #A9BFEF; padding: 20px; color: #FFFFFF">
+<span style="display: inline-block; background: #FFFFFF; color: #2B3A6B; border-radius: 999px; padding: 0 12px; font-weight: 800; font-size: 13px">next up</span>
+<p style="margin: 14px 0 0; font-family: 'Pixelify Sans', sans-serif; font-weight: 600; font-size: 46px; line-height: 1; text-shadow: 3px 3px 0 #4E6CC4">2:00 PM</p>
+<p style="margin: 8px 0 0; display: inline-block; background: #FFFFFF; color: #2B3A6B; border-radius: 16px; padding: 4px 12px; font-weight: 800; font-size: 14px">study session · in 2 hrs</p>
+<p style="margin: 0; position: absolute; right: 20px; bottom: 20px; font-family: 'Pixelify Sans', sans-serif; font-size: 24px">•ᴗ•</p>
+<svg width="100" height="44" viewBox="0 0 60 26" style="position: absolute; left: 24px; bottom: -6px" aria-hidden="true"><path d="M8 26h46a8 8 0 0 0-2-14 10 10 0 0 0-18-6 9 9 0 0 0-16 4 8 8 0 0 0-10 16z" fill="#FFFFFF"/></svg>
+</section>
+
+<section style="background: #FBD3E3; border-radius: 34px; padding: 10px; box-shadow: 0 0 0 3px #F4A6C6">
+<div style="border-radius: 26px; border: 3px solid #F4A6C6; background: #FFF4F8; padding: 18px; color: #6B1F45; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-family: 'Cherry Bomb One', sans-serif; font-weight: 400; font-size: 26px; color: #C93A72">reminder vibe</h3>
+<div role="radiogroup" aria-label="Reminder tone" style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{tones}}" as="t" hint-placeholder-count="3"><button role="radio" aria-checked="{{t.on}}" onClick="{{t.pick}}" style="min-height: 40px; padding: 0 16px; border-radius: 999px; border: 3px solid {{t.border}}; background: {{t.bg}}; color: {{t.color}}; font-weight: 800; font-size: 14px">{{t.label}}</button></sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; background: #FFFFFF; border: 2px dotted #F4A6C6; border-radius: 20px; padding: 12px">
+<span style="align-self: flex-start; background: #FFE0EC; border-radius: 16px 16px 16px 4px; padding: 6px 12px; font-weight: 800; font-size: 14px">{{sample1}}</span>
+<span style="align-self: flex-start; background: #DCE7FF; color: #1F336B; border-radius: 16px 16px 16px 4px; padding: 6px 12px; font-weight: 800; font-size: 14px">{{sample2}}</span>
+</div>
+</div>
+</section>
+
+<section style="background: #FFFFFF; border: 2.5px solid #A9BFEF; border-radius: 28px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-family: 'Cherry Bomb One', sans-serif; font-weight: 400; font-size: 24px">quiet hours</h3>
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+<label for="qs" style="font-weight: 800; font-size: 14px">from</label><input id="qs" type="time" value="22:30" style="min-height: 44px; border-radius: 999px; border: 2.5px solid #A9BFEF; padding: 0 12px; font-size: 15px; font-weight: 700; color: #2B3A6B">
+<label for="qe" style="font-weight: 800; font-size: 14px">to</label><input id="qe" type="time" value="07:00" style="min-height: 44px; border-radius: 999px; border: 2.5px solid #A9BFEF; padding: 0 12px; font-size: 15px; font-weight: 700; color: #2B3A6B">
+</div>
+<p style="margin: 0; font-size: 14px; font-weight: 600; color: #3E5199">no pings while you sleep, cutie ☾</p>
+<h3 style="margin: 6px 0 0; font-family: 'Cherry Bomb One', sans-serif; font-weight: 400; font-size: 24px">send to</h3>
+<label style="display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; min-height: 36px"><input type="checkbox" checked style="width: 22px; height: 22px; accent-color: #C93A72"> phone notifications</label>
+<label style="display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; min-height: 36px"><input type="checkbox" style="width: 22px; height: 22px; accent-color: #C93A72"> daily email recap</label>
+</section>
+</aside>
+</div>
+
+<span style="position: absolute; left: 50%; bottom: -3px; transform: translateX(-50%); width: 150px; height: 46px; border-radius: 75px 75px 0 0; background: #FFFFFF; display: flex; justify-content: center; padding-top: 10px; box-sizing: border-box"><svg width="26" height="22" viewBox="0 0 24 21" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.6-9.2C.9 7.3 3.2 3.5 6.9 3.5c2.1 0 3.6 1.2 5.1 3 1.5-1.8 3-3 5.1-3 3.7 0 6 3.8 4.5 7.3C19.5 15.4 12 20 12 20z" fill="#F4A6C6" stroke="#2B3A6B" stroke-width="1.6"/></svg></span>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1300}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { off: { c: true }, tone: 'bestie' }; }
+  renderVals() {
+    const tone = this.state.tone;
+    const M = { bestie: { water: 'drink water, babe ♡', skin: 'glow time! skincare o\'clock ✦', study: 'focus mode, you got this', journal: '3 cute things about today?' },
+      calm: { water: 'a gentle sip of water', skin: 'time for your skincare', study: 'a calm study hour awaits', journal: 'jot down three good things' },
+      hype: { water: 'HYDRATE QUEEN!!', skin: 'GLASS SKIN LET\'S GOOO', study: 'BRAIN GAINS TIME!!', journal: 'WRITE IT OUT, BESTIE!!' } }[tone];
+    const off = this.state.off;
+    const pink = { chip: '#F4A6C6', chipText: '#5C1838', chipRing: '#E38AB0' }, blue = { chip: '#CFE0FF', chipText: '#1F336B', chipRing: '#8FA8E8' };
+    const mk = (id,time,title,msg,repeat,c) => { const on = !off[id]; return { time, title, msg, repeat, on, ...c,
+      track: on ? '#F4A6C6' : '#E2E8F6', ring: on ? '#E38AB0' : '#A9BFEF', align: on ? 'flex-end' : 'flex-start',
+      toggle: () => this.setState({ off: { ...this.state.off, [id]: on } }) }; };
+    const groups = [
+      { pill: 'morning', title: 'rise & shine', ribbon: '#FFE6A8', items: [mk('a','7:00AM','pilates / stretch','15 min to wake up','mon · wed · fri',blue), mk('b','7:30AM','morning skincare',M.skin,'daily',pink), mk('c','8:00AM','drink water',M.water,'every 2 hrs',blue)] },
+      { pill: 'afternoon', title: 'midday focus', ribbon: '#CFE0FF', items: [mk('d','2:00PM','study session',M.study,'weekdays',pink)] },
+      { pill: 'night', title: 'cozy wind-down', ribbon: '#F4A6C6', items: [mk('e','9:00PM','gratitude journal',M.journal,'daily',blue), mk('f','9:30PM','night skincare',M.skin,'daily',pink)] }
+    ];
+    const tones = ['bestie','calm','hype'].map(k => ({ label: k, on: k === tone, bg: k === tone ? '#C93A72' : '#FFFFFF', color: k === tone ? '#FFFFFF' : '#6B1F45', border: k === tone ? '#C93A72' : '#F4A6C6', pick: () => this.setState({ tone: k }) }));
+    return { groups, tones, sample1: M.water, sample2: M.skin };
+  }
+}
+
+</script>
+</body>
+</html>
