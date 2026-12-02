@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #cfe0ff;
+  }
+  body {
+    @apply font-body text-ink;
+    min-height: 100dvh;
+    background-color: #cfe0ff;
+    background-image: radial-gradient(#ffffff 1.6px, transparent 1.6px);
+    background-size: 20px 20px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+  }
+  :focus-visible {
+    outline: 3px solid #c93a72;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  button,
+  a {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+@layer components {
+  /* Light inner panel with faint dots (Landing hero frame). */
+  .idots {
+    background-color: #f2f7ff;
+    background-image: radial-gradient(#d9e5ff 1.5px, transparent 1.5px);
+    background-size: 20px 20px;
+  }
+  /* Periwinkle checkered sky (streak garden banner). */
+  .sky {
+    background-color: #7c98e4;
+    background-image:
+      conic-gradient(rgba(255, 255, 255, 0.13) 25%, transparent 0 50%, rgba(255, 255, 255, 0.13) 0 75%, transparent 0),
+      linear-gradient(180deg, #a3baf2, #6584d8);
+    background-size: 44px 44px, 100% 100%;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center rounded-full border-[2.5px] border-ink font-extrabold no-underline;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
