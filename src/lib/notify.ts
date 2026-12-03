@@ -1,3 +1,6 @@
+import { desktopNotify } from './desktop'
+import { isDesktopApp } from './platform'
+
 /** What the notification adapter needs from the platform. The desktop app can swap in Tauri's. */
 export interface NotifyApi {
   supported(): boolean
@@ -13,8 +16,10 @@ export const browserNotify: NotifyApi = {
   },
 }
 
-/** Shows a notification if the platform allows it. Returns whether one was shown. Never throws. */
-export function notify(title: string, body: string, api: NotifyApi = browserNotify): boolean {
+/** Shows a notification if the platform allows it. Returns whether one was shown. Never throws.
+ *  Inside the desktop app it uses Windows toasts; in the browser, the Notifications API. */
+export function notify(title: string, body: string, api?: NotifyApi): boolean {
+  api ??= isDesktopApp() ? desktopNotify : browserNotify
   if (!api.supported() || api.permission() !== 'granted') return false
   try {
     api.show(title, body)

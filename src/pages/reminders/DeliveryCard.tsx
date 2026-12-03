@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import { Switch } from '../../components/Switch'
+import { isDesktopApp } from '../../lib/platform'
 import type { Settings } from '../../lib/types'
 
 const TIME = 'min-h-[44px] rounded-full border-[2.5px] border-sky-line bg-white px-3 text-[15px] font-bold text-ink'
 
-const supported = () => typeof Notification !== 'undefined'
+// The desktop app shows Windows toasts and needs no browser permission.
+const supported = () => isDesktopApp() || typeof Notification !== 'undefined'
 
 /** Quiet hours, the master pause switch and where reminders are sent. */
 export function DeliveryCard({
@@ -19,6 +21,7 @@ export function DeliveryCard({
   const toggleNotifications = async (on: boolean) => {
     setNote('')
     if (!on) return onChange({ notifications: false })
+    if (isDesktopApp()) return onChange({ notifications: true })
     if (!supported()) return setNote('this browser can’t show notifications.')
     const permission = Notification.permission === 'default' ? await Notification.requestPermission() : Notification.permission
     if (permission === 'granted') return onChange({ notifications: true })
@@ -67,7 +70,7 @@ export function DeliveryCard({
           onChange={(e) => void toggleNotifications(e.target.checked)}
           className="h-[22px] w-[22px] accent-pink-deep"
         />
-        browser notifications
+        {isDesktopApp() ? 'desktop notifications' : 'browser notifications'}
       </label>
       {note && (
         <p role="status" className="text-sm font-bold text-wine">
@@ -75,7 +78,9 @@ export function DeliveryCard({
         </p>
       )}
       <p className="text-sm font-semibold text-bluetext">
-        everything stays on this device. reminders show while bloom is open.
+        {isDesktopApp()
+          ? 'everything stays on this device. bloom keeps running in the tray if you turn that on in your profile.'
+          : 'everything stays on this device. reminders show while bloom is open.'}
       </p>
     </section>
   )

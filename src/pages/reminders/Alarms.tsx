@@ -11,13 +11,18 @@ import {
   nextRing,
   type AlarmForm,
 } from '../../lib/alarms'
+import { AlarmMode } from '../../components/AlarmMode'
+import { downloadText } from '../../lib/download'
+import { calendarEvents, toIcs } from '../../lib/ics'
 import { formatTime, untilLabel } from '../../lib/reminders'
 import { useMinuteClock } from '../../lib/useToday'
 import type { Alarm } from '../../lib/types'
 import { useBloom } from '../../store/useBloom'
 import { AlarmModal } from './AlarmModal'
 
-type Dialog = { alarm: Alarm | null; form: AlarmForm } | null
+const SECONDARY = 'min-h-[44px] rounded-full border-2 border-sky-line bg-white px-4 text-sm font-extrabold text-ink'
+
+type Dialog ={ alarm: Alarm | null; form: AlarmForm } | null
 
 /** The status line under an alarm: when it repeats and when it rings next. */
 function status(a: Alarm, now: Date): string {
@@ -37,6 +42,22 @@ export function Alarms() {
   const settings = useBloom((s) => s.settings)
   const { addAlarm, updateAlarm, deleteAlarm, setAlarmEnabled } = useBloom.getState()
   const [dialog, setDialog] = useState<Dialog>(null)
+  const [alarmMode, setAlarmMode] = useState(false)
+  const [calendarNote, setCalendarNote] = useState('')
+
+  /** Alarms plus habit reminders as a .ics file; iOS Calendar fires them itself, even with Bloom closed. */
+  const exportCalendar = () => {
+    const at = new Date()
+    const events = calendarEvents(alarms, habits, settings.tone, at)
+    if (events.length === 0) {
+      setCalendarNote('nothing to add yet. turn on an alarm or a habit reminder first.')
+      return
+    }
+    downloadText(toIcs(events, at), 'bloom-alarms.ics', 'text/calendar')
+    setCalendarNote(
+      `saved ${events.length} ${events.length === 1 ? 'alert' : 'alerts'}. open the file and choose “Add to Calendar”. changes you make later in bloom need a new export.`,
+    )
+  }
 
   const sorted = [...alarms].sort((a, b) => a.time.localeCompare(b.time))
   /** The linked habit's name, unless the label already says it. */
@@ -90,6 +111,28 @@ export function Alarms() {
           ))}
         </ul>
       )}
+
+      <div className="mt-3 flex flex-col gap-2 rounded-[20px] border-2 border-dotted border-sky-line p-3">
+        <p className="m-0 text-sm font-semibold text-bluetext">
+          in a browser or on iPhone, bloom can only ring while it’s open. for alerts that work with bloom closed, add
+          them to your Calendar; for bloom’s own sounds, use alarm mode overnight.
+        </p>
+        <div className="flex flex-wrap gap-2">
+          <button type="button" onClick={() => setAlarmMode(true)} className={SECONDARY}>
+            alarm mode ☾
+          </button>
+          <button type="button" onClick={exportCalendar} className={SECONDARY}>
+            add to Calendar
+          </button>
+        </div>
+        {calendarNote && (
+          <p role="status" className="m-0 text-sm font-bold text-wine">
+            {calendarNote}
+          </p>
+        )}
+      </div>
+
+      {alarmMode && <AlarmMode onClose={() => setAlarmMode(false)} />}
 
       {dialog && (
         <AlarmModal

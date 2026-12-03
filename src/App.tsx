@@ -1,5 +1,7 @@
 import { useEffect } from 'react'
 import { Route, Routes } from 'react-router-dom'
+import { syncDesktopSettings } from './lib/desktop'
+import { isDesktopApp } from './lib/platform'
 import { themeKey } from './lib/theme'
 import { useBloom } from './store/useBloom'
 import { AppLayout } from './components/AppLayout'
@@ -21,6 +23,13 @@ export default function App() {
   useEffect(() => {
     document.documentElement.dataset.theme = themeKey(theme)
   }, [theme])
+
+  // Desktop app only: keep start-at-login and close-to-tray in step with the switches.
+  const startAtLogin = useBloom((s) => s.settings.startAtLogin)
+  const closeToTray = useBloom((s) => s.settings.closeToTray)
+  useEffect(() => {
+    if (isDesktopApp()) void syncDesktopSettings({ startAtLogin, closeToTray })
+  }, [startAtLogin, closeToTray])
 
   return (
     <Routes>

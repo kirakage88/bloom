@@ -1,4 +1,5 @@
 import { afterRing, snoozeUntil } from '../lib/alarms'
+import { bringToFront } from '../lib/desktop'
 import { historyEntry } from '../lib/history'
 import { notify } from '../lib/notify'
 import { nextReminderTime, reminderMessage } from '../lib/reminders'
@@ -57,6 +58,7 @@ function startRinging(alarm: Alarm, now: Date, afterSnooze: boolean) {
     }),
   )
   notify(`⏰ ${alarm.label}`, afterSnooze ? 'snooze is up!' : 'time!')
+  bringToFront() // if Bloom is hidden in the tray, show the ring dialog (desktop app only)
   // A one-time alarm switches itself off after it rings; it stays in the list.
   if (!afterSnooze) bloom.updateAlarm(afterRing(alarm))
 }

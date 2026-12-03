@@ -84,6 +84,11 @@ export interface SoundEngine {
   ring(sound: AlarmSound, volume: number): () => void
   /** The soft check-off blip. Returns false when the browser has no audio. */
   blip(volume: number): boolean
+  /**
+   * Call from a tap: starts the audio engine silently so a later alarm is allowed to make sound
+   * (iPhone blocks audio until the person has touched the page). Returns false without audio.
+   */
+  unlock(): boolean
 }
 
 export function createSoundEngine(
@@ -137,6 +142,7 @@ export function createSoundEngine(
       return () => timers.clearInterval(id)
     },
     blip: (volume) => playNotes(CHECK_NOTES, volume),
+    unlock: () => playNotes([{ type: 'sine', freq: 440, at: 0, dur: 0.05, gain: 0 }], 1),
   }
 }
 
