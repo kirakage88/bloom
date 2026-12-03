@@ -1,10 +1,16 @@
 import { buildYearGrid, toKey } from './dates'
 import {
+  checkinsInYear,
   dayLevel,
+  daySummary,
   habitLongestStreak,
   habitStreak,
+  addAmount,
+  nextCount,
   overallLongestStreak,
   overallStreak,
+  perfectWeeks,
+  tapStep,
 } from './streaks'
 import type { Checkins, Habit, Weekday } from './types'
 
@@ -20,6 +26,7 @@ const habit = (id: string, over: Partial<Habit> = {}): Habit => ({
   folder: 'self-care',
   days: ALL_DAYS,
   reminderTime: null,
+  reminderEnabled: true,
   dailyGoal: 1,
   note: '',
   archived: false,
@@ -136,6 +143,60 @@ describe('dayLevel', () => {
   })
 })
 
+describe('daySummary', () => {
+  it('counts only habits scheduled that day', () => {
+    const habits = [habit('a'), habit('b', { days: [1] })] // b is Mondays only
+    const s = daySummary(habits, doneOn({}, 'a', [0]), TODAY) // Thursday
+    expect(s).toEqual({ done: 1, total: 1 })
+  })
+
+  it('ignores archived habits and days before a habit existed', () => {
+    const habits = [habit('a', { archived: true }), habit('b', { createdAt: '2026-12-04' })]
+    expect(daySummary(habits, {}, TODAY)).toEqual({ done: 0, total: 0 })
+  })
+})
+
+describe('checkinsInYear', () => {
+  it('counts completed habit-days in this year only', () => {
+    const habits = [habit('a')]
+    const c: Checkins = { a: { '2026-01-02': 1, '2026-12-03': 1, '2025-12-30': 1, '2026-12-04': 1 } }
+    expect(checkinsInYear(habits, c, TODAY)).toBe(2) // Dec 4 is in the future
+  })
+
+  it('does not count a day below the daily goal', () => {
+    const habits = [habit('a', { dailyGoal: 2 })]
+    expect(checkinsInYear(habits, { a: { '2026-12-03': 1 } }, TODAY)).toBe(0)
+  })
+})
+
+describe('perfectWeeks', () => {
+  it('counts a finished Sun-Sat week where everything was done', () => {
+    // Sun Nov 22 to Sat Nov 28 are offsets 11..5 from Thursday Dec 3.
+    const c = doneOn({}, 'a', [5, 6, 7, 8, 9, 10, 11])
+    expect(perfectWeeks([habit('a')], c, TODAY)).toBe(1)
+  })
+
+  it('does not count a week with a missed day', () => {
+    const c = doneOn({}, 'a', [5, 6, 7, 8, 9, 10]) // Sunday missed
+    expect(perfectWeeks([habit('a')], c, TODAY)).toBe(0)
+  })
+
+  it('ignores the current, unfinished week', () => {
+    const c = doneOn({}, 'a', [0, 1, 2, 3, 4]) // Sun Nov 29 to Thu Dec 3
+    expect(perfectWeeks([habit('a')], c, TODAY)).toBe(0)
+  })
+})
+
+describe('nextCount', () => {
+  it('adds one until the goal, then clears', () => {
+    expect(nextCount(0, 3)).toBe(1)
+    expect(nextCount(2, 3)).toBe(3)
+    expect(nextCount(3, 3)).toBe(0)
+    expect(nextCount(0, 1)).toBe(1)
+    expect(nextCount(1, 1)).toBe(0)
+  })
+})
+
 describe('buildYearGrid', () => {
   it('is 53 weeks of 7 days, Sunday first, ending in the current week', () => {
     const grid = buildYearGrid(TODAY)
@@ -149,5 +210,29 @@ describe('buildYearGrid', () => {
   it('flags days after today as future', () => {
     const last = buildYearGrid(TODAY)[52]
     expect(last.filter((c) => c.future)).toHaveLength(2) // Fri, Sat
+  })
+})
+
+describe('taps with a step', () => {
+  it('adds the step, never past the goal, then clears', () => {
+    expect(nextCount(0, 60, 15)).toBe(15)
+    expect(nextCount(45, 60, 15)).toBe(60)
+    expect(nextCount(60, 60, 15)).toBe(0)
+    expect(nextCount(50, 60, 15)).toBe(60)
+  })
+
+  it('uses the whole goal for a one-tap habit and defaults to 1', () => {
+    expect(tapStep({ dailyGoal: 60, step: 15, oneTap: true })).toBe(60)
+    expect(tapStep({ dailyGoal: 60, step: 15 })).toBe(15)
+    expect(tapStep({ dailyGoal: 8 })).toBe(1)
+    expect(tapStep({ dailyGoal: 10, step: 99 })).toBe(10)
+    expect(tapStep({ dailyGoal: 10, step: 0 })).toBe(1)
+  })
+
+  it('adds a custom amount, capped at the goal', () => {
+    expect(addAmount(10, 60, 25)).toBe(35)
+    expect(addAmount(50, 60, 25)).toBe(60)
+    expect(addAmount(10, 60, -5)).toBe(10)
+    expect(addAmount(10, 60, NaN)).toBe(10)
   })
 })

@@ -19,7 +19,7 @@ const FEATURES = [
   {
     pill: 'streaks',
     title: 'streaks & badges',
-    body: 'a year-long streak garden, streak freezes for rest days, and milestone badges at 7, 30 and 100 days.',
+    body: 'a year-long streak garden, streak freezes for rest days, and a badge shelf that fills up at 7, 30 and 100 days.',
     ribbon: '#F4A6C6',
   },
 ]
@@ -43,7 +43,7 @@ export default function Landing() {
       <LandingHeader />
 
       <div className="relative mx-auto max-w-[1120px] rounded-[52px] bg-pink p-3.5 shadow-hard">
-        <div className="idots relative flex flex-col gap-[46px] rounded-[40px] border-[3px] border-white px-5 pb-[70px] pt-10 sm:px-10">
+        <div className="idots stagger relative flex flex-col gap-[46px] rounded-[40px] border-[3px] border-white px-5 pb-[70px] pt-10 sm:px-10">
           <section className="flex flex-wrap items-center gap-9">
             <div className="flex flex-[1_1_420px] flex-col gap-4">
               <span className="flex items-center gap-2 self-start rounded-full border-[2.5px] border-ink bg-white py-0.5 pl-1.5 pr-4 text-sm font-extrabold tracking-wide">

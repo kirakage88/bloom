@@ -3,14 +3,37 @@
 @tailwind utilities;
 
 @layer base {
+  /* Theme colors. `data-theme` on <html> picks a set (see lib/theme.ts); sky + pink is the default. */
+  :root {
+    --page: #cfe0ff;
+    --page-dot: #ffffff;
+    --frame: #f4a6c6;
+    --frame-shadow: #9db6ec;
+    --panel: #f2f7ff;
+    --panel-dot: #d9e5ff;
+  }
+  :root[data-theme='pink'] {
+    --page: #ffe0ec;
+    --frame: #f08db5;
+    --frame-shadow: #e98ab0;
+    --panel: #fff4f8;
+    --panel-dot: #fbd3e3;
+  }
+  :root[data-theme='lilac'] {
+    --page: #efe6ff;
+    --frame: #c9b3f2;
+    --frame-shadow: #b49be6;
+    --panel: #f7f2ff;
+    --panel-dot: #e4d8fb;
+  }
   html {
-    background-color: #cfe0ff;
+    background-color: var(--page);
   }
   body {
     @apply font-body text-ink;
     min-height: 100dvh;
-    background-color: #cfe0ff;
-    background-image: radial-gradient(#ffffff 1.6px, transparent 1.6px);
+    background-color: var(--page);
+    background-image: radial-gradient(var(--page-dot) 1.6px, transparent 1.6px);
     background-size: 20px 20px;
     -webkit-tap-highlight-color: transparent;
   }
@@ -34,8 +57,8 @@
 @layer components {
   /* Light inner panel with faint dots (Landing hero frame). */
   .idots {
-    background-color: #f2f7ff;
-    background-image: radial-gradient(#d9e5ff 1.5px, transparent 1.5px);
+    background-color: var(--panel);
+    background-image: radial-gradient(var(--panel-dot) 1.5px, transparent 1.5px);
     background-size: 20px 20px;
   }
   /* Periwinkle checkered sky (streak garden banner). */
@@ -55,7 +78,338 @@ html {
   scroll-behavior: smooth;
 }
 
+/*
+ * Motion. Only transform and opacity move, each animation is short, and none of them ever delays a
+ * state change: the page is already in its final state, the animation is just a coat of paint on top.
+ */
+:root {
+  --ease-soft: cubic-bezier(0.22, 0.8, 0.3, 1);
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes enter-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* A block that fades up into place. */
+.enter {
+  animation: enter-rise 320ms var(--ease-soft) both;
+  animation-delay: calc(var(--i, 0) * 40ms);
+}
+/* Children that fade up one after another (at most six steps, so a long page never waits). */
+.stagger > * {
+  animation: enter-rise 320ms var(--ease-soft) both;
+  animation-delay: calc(var(--i, 0) * 40ms);
+}
+.stagger > :nth-child(2) { --i: 1; }
+.stagger > :nth-child(3) { --i: 2; }
+.stagger > :nth-child(4) { --i: 3; }
+.stagger > :nth-child(5) { --i: 4; }
+.stagger > :nth-child(6) { --i: 5; }
+.stagger > :nth-child(n + 7) { --i: 6; }
+
+/* Check-off: the circle pulses and the check mark draws itself. The state is already final when these run. */
+@keyframes check-pop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.22);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes check-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes row-pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.015);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.check-pop {
+  animation: check-pop 240ms var(--ease-pop);
+}
+.check-draw {
+  stroke-dasharray: 1;
+  animation: check-draw 260ms var(--ease-soft) both;
+}
+.row-pop {
+  animation: row-pop 240ms var(--ease-soft);
+}
+
+/* The progress bar swells a little when the day reaches 100%, and the little face hops. */
+@keyframes bar-bounce {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.035, 1.25);
+  }
+  70% {
+    transform: scale(0.99, 0.95);
+  }
+}
+.bar-bounce {
+  animation: bar-bounce 420ms var(--ease-pop);
+}
+
+/* Mochi: blinks now and then, wiggles an ear when pointed at, hops when something good happens. */
+@keyframes mochi-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes ear-wiggle {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  30% {
+    transform: rotate(-9deg);
+  }
+  65% {
+    transform: rotate(6deg);
+  }
+}
+@keyframes mochi-hop {
+  0%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  25% {
+    transform: translateY(0) scale(1.06, 0.92);
+  }
+  55% {
+    transform: translateY(-12px) scale(0.96, 1.06);
+  }
+}
+.mochi-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mochi-blink 5.5s infinite;
+}
+.mochi-eye + .mochi-eye {
+  animation-delay: 0.04s;
+}
+.mochi-ear {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.mochi:hover .mochi-ear {
+  animation: ear-wiggle 520ms var(--ease-soft);
+}
+.mochi:hover .mochi-ear + .mochi-ear {
+  animation-delay: 70ms;
+}
+.mochi-hop {
+  animation: mochi-hop 520ms var(--ease-pop);
+}
+
+/* Streak garden: once it scrolls into view the cells pop in column by column (--col is set per cell). */
+@keyframes cell-in {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+/* Only the real day cells animate; the faded future cells keep their own look. */
+.garden-wait > button {
+  opacity: 0;
+}
+.garden-in > button {
+  animation: cell-in 320ms var(--ease-soft) both;
+  animation-delay: calc(var(--col, 0) * 10ms);
+}
+.snow-twinkle {
+  animation: twinkle 700ms ease-in-out calc(700ms + var(--col, 0) * 10ms) 2;
+}
+
+/* Habit flower: it grows out of the ground when you open the page, then sways very gently. */
+@keyframes flower-grow {
+  from {
+    opacity: 0;
+    transform: scale(0.55) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes flower-sway {
+  from {
+    transform: rotate(-1.4deg);
+  }
+  to {
+    transform: rotate(1.4deg);
+  }
+}
+.flower-grow {
+  transform-origin: 50% 92%;
+  animation: flower-grow 650ms var(--ease-pop) both;
+}
+.flower-sway {
+  transform-origin: 50% 92%;
+  animation: flower-sway 4.5s ease-in-out 900ms infinite alternate;
+}
+
+/* The ringing alarm's bell, and the "you missed N alarms" note sliding up. */
+@keyframes bell-wobble {
+  0%,
+  60%,
+  100% {
+    transform: rotate(0deg);
+  }
+  10%,
+  30% {
+    transform: rotate(-16deg);
+  }
+  20%,
+  40% {
+    transform: rotate(16deg);
+  }
+  50% {
+    transform: rotate(-8deg);
+  }
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.bell-wobble {
+  display: inline-block;
+  transform-origin: 50% 10%;
+  animation: bell-wobble 1.4s ease-in-out infinite;
+}
+.toast-in {
+  animation: toast-in 280ms var(--ease-pop) both;
+}
+
+/* Buttons and links press down a little. `scale` composes with any transform they already have. */
+button,
+a {
+  transition: scale 120ms var(--ease-soft);
+}
+button:active:not(:disabled),
+a:active {
+  scale: 0.97;
+}
+
+.modal-backdrop {
+  animation: backdrop-in 180ms ease-out both;
+}
+.modal-box {
+  animation: modal-in 240ms var(--ease-pop) both;
+}
+
+/* Check-off confetti: each piece flies out along --dx/--dy, spins, falls a little and fades. */
+@keyframes confetti-burst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(0.6);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(1);
+  }
+}
+.confetti-piece {
+  animation: confetti-burst 1100ms cubic-bezier(0.15, 0.7, 0.3, 1) var(--delay, 0ms) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  /* Entrances do not move at all: things are simply there. */
+  .enter,
+  .stagger > *,
+  .modal-backdrop,
+  .modal-box,
+  .check-pop,
+  .check-draw,
+  .row-pop,
+  .bar-bounce,
+  .mochi-hop,
+  .mochi-eye,
+  .mochi:hover .mochi-ear,
+  .garden-in > button,
+  .snow-twinkle,
+  .flower-grow,
+  .flower-sway,
+  .bell-wobble,
+  .toast-in {
+    animation: none !important;
+  }
+  .garden-wait > button {
+    opacity: 1;
+  }
+  /* Without the draw animation the check mark must still be fully visible. */
+  .check-draw {
+    stroke-dasharray: none;
+  }
   *,
   *::before,
   *::after {

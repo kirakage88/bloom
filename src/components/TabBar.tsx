@@ -26,7 +26,7 @@ export function TabBar() {
         <NavLink
           to="/habits/new"
           aria-label="Add a habit"
-          className="-mt-8 flex h-16 w-16 flex-none items-center justify-center rounded-full border-[3px] border-ink bg-pink-deep font-display text-4xl text-white shadow-hard-sm"
+          className="-mt-8 flex h-16 w-16 flex-none items-center justify-center rounded-full border-[3px] border-ink bg-pink-deep font-display text-4xl text-white shadow-hard-sm transition-transform duration-150 ease-[cubic-bezier(0.34,1.56,0.64,1)] active:scale-90"
         >
           +
         </NavLink>

@@ -43,6 +43,13 @@ export function browserStore(): KeyValueStore {
   }
 }
 
+function normalizeSettings(raw: unknown): AppData['settings'] {
+  const settings = { ...DEFAULT_SETTINGS, ...((raw as object) ?? {}) }
+  // 'pink' was the old default, before the theme picker existed; nobody chose it.
+  if (settings.theme === 'pink') settings.theme = DEFAULT_SETTINGS.theme
+  return settings
+}
+
 /** Validates unknown parsed JSON into AppData, filling defaults. */
 export function normalize(raw: unknown): AppData {
   if (typeof raw !== 'object' || raw === null) throw new Error('Not a Bloom backup')
@@ -56,9 +63,13 @@ export function normalize(raw: unknown): AppData {
     ...emptyData(),
     version: 1,
     profile: (r.profile as AppData['profile']) ?? null,
-    habits: r.habits as AppData['habits'],
+    // Older saves have no per-habit reminder switch: default it on.
+    habits: (r.habits as AppData['habits']).map((h) => ({ ...h, reminderEnabled: h.reminderEnabled ?? true })),
     checkins: r.checkins as AppData['checkins'],
-    settings: { ...DEFAULT_SETTINGS, ...((r.settings as object) ?? {}) },
+    settings: normalizeSettings(r.settings),
+    // Added later: older saves have neither.
+    alarms: Array.isArray(r.alarms) ? (r.alarms as AppData['alarms']) : [],
+    history: Array.isArray(r.history) ? (r.history as AppData['history']) : [],
   }
 }
 

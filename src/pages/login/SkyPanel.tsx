@@ -32,17 +32,21 @@ export function SkyPanel() {
         width="170"
         height="190"
         viewBox="0 0 230 260"
-        className="absolute bottom-1.5 right-[18px]"
+        className="mochi absolute bottom-1.5 right-[18px]"
         role="img"
         aria-label="Mochi the bunny holding a heart"
       >
-        <ellipse cx="84" cy="62" rx="20" ry="54" fill="#FFFFFF" stroke="#2B3A6B" strokeWidth="4" transform="rotate(-12 84 62)" />
-        <ellipse cx="84" cy="66" rx="9" ry="38" fill="#F7BCD3" transform="rotate(-12 84 66)" />
-        <ellipse cx="146" cy="62" rx="20" ry="54" fill="#FFFFFF" stroke="#2B3A6B" strokeWidth="4" transform="rotate(12 146 62)" />
-        <ellipse cx="146" cy="66" rx="9" ry="38" fill="#F7BCD3" transform="rotate(12 146 66)" />
+        <g className="mochi-ear">
+          <ellipse cx="84" cy="62" rx="20" ry="54" fill="#FFFFFF" stroke="#2B3A6B" strokeWidth="4" transform="rotate(-12 84 62)" />
+          <ellipse cx="84" cy="66" rx="9" ry="38" fill="#F7BCD3" transform="rotate(-12 84 66)" />
+        </g>
+        <g className="mochi-ear">
+          <ellipse cx="146" cy="62" rx="20" ry="54" fill="#FFFFFF" stroke="#2B3A6B" strokeWidth="4" transform="rotate(12 146 62)" />
+          <ellipse cx="146" cy="66" rx="9" ry="38" fill="#F7BCD3" transform="rotate(12 146 66)" />
+        </g>
         <ellipse cx="115" cy="175" rx="82" ry="72" fill="#FFFFFF" stroke="#2B3A6B" strokeWidth="4" />
-        <circle cx="88" cy="160" r="6" fill="#2B3A6B" />
-        <circle cx="142" cy="160" r="6" fill="#2B3A6B" />
+        <circle className="mochi-eye" cx="88" cy="160" r="6" fill="#2B3A6B" />
+        <circle className="mochi-eye" cx="142" cy="160" r="6" fill="#2B3A6B" />
         <ellipse cx="72" cy="180" rx="12" ry="7" fill="#F7BCD3" />
         <ellipse cx="158" cy="180" rx="12" ry="7" fill="#F7BCD3" />
         <path d="M107 174q4 6 8 0q4 6 8 0" fill="none" stroke="#2B3A6B" strokeWidth="3" strokeLinecap="round" />

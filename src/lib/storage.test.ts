@@ -41,4 +41,17 @@ describe('storage', () => {
     expect(data.settings.confetti).toBe(true)
     expect(data.settings.tone).toBe('bestie')
   })
+
+  it('treats older saves as having no alarms or history, and keeps them in a backup', () => {
+    const s = createStorage(createMemoryStore())
+    const old = s.importJson('{"version":1,"habits":[],"checkins":{}}')
+    expect(old.alarms).toEqual([])
+    expect(old.history).toEqual([])
+    const alarm = { id: 'alarm-1', label: 'x', habitId: null, kind: 'once', date: '2026-12-05', time: '08:00', days: [], enabled: true, sound: null, snoozeMinutes: 5, createdAt: '2026-12-01T00:00:00.000Z' }
+    const entry = { id: 'h1', at: '2026-12-01T08:00:00.000Z', type: 'alarm-rang', alarmId: 'alarm-1' }
+    s.save({ ...emptyData(), alarms: [alarm as never], history: [entry as never] })
+    const back = createStorage(createMemoryStore()).importJson(s.exportJson())
+    expect(back.alarms).toHaveLength(1)
+    expect(back.history[0].id).toBe('h1')
+  })
 })

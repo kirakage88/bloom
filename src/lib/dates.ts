@@ -21,6 +21,25 @@ export interface GridCell {
   future: boolean
 }
 
+export interface MonthLabel {
+  label: string
+  /** Zero-based grid column where the label starts. */
+  col: number
+}
+
+/** Month names for the top of the grid, placed where each month's first week starts. */
+export function monthLabels(grid: GridCell[][]): MonthLabel[] {
+  const labels: MonthLabel[] = []
+  let prevMonth = -1
+  grid.forEach((col, i) => {
+    const m = col[0].date.getMonth()
+    if (m !== prevMonth) labels.push({ label: format(col[0].date, 'MMM'), col: i })
+    prevMonth = m
+  })
+  // Drop a label squeezed against the next one (a partial first month).
+  return labels.filter((l, i) => i === labels.length - 1 || labels[i + 1].col - l.col >= 3)
+}
+
 /**
  * GitHub-style grid: `weeks` columns of 7 rows (Sunday first). The last
  * column is the week containing `today`; days after today are flagged future.

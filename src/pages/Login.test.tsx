@@ -49,8 +49,8 @@ describe('Login page', () => {
     open('/login')
     await user.type(screen.getByLabelText(/call you/i), 'Bun')
     await user.click(screen.getByRole('button', { name: /create profile/i }))
-    expect(useBloom.getState().profile).toEqual({ name: 'Bun', pinHash: null })
-    expect(await screen.findByRole('heading', { name: 'add a habit' })).toBeInTheDocument()
+    expect(useBloom.getState().profile).toMatchObject({ name: 'Bun', pinHash: null, createdAt: expect.any(String) })
+    expect(await screen.findByRole('heading', { name: 'NEW HABIT!!' })).toBeInTheDocument()
   })
 
   it('stores only a hash of the PIN, never the PIN', async () => {
@@ -59,7 +59,7 @@ describe('Login page', () => {
     await user.type(screen.getByLabelText(/call you/i), 'Bun')
     await user.type(screen.getByLabelText(/PIN lock/i), '4821')
     await user.click(screen.getByRole('button', { name: /create profile/i }))
-    await screen.findByRole('heading', { name: 'add a habit' })
+    await screen.findByRole('heading', { name: 'NEW HABIT!!' })
     const stored = useBloom.getState().profile?.pinHash ?? ''
     expect(stored).not.toBe('')
     expect(stored).not.toContain('4821')
@@ -86,7 +86,7 @@ describe('Login page', () => {
 
     await user.type(screen.getByLabelText('PIN'), '4821')
     await user.click(screen.getByRole('button', { name: /unlock/i }))
-    expect(await screen.findByRole('heading', { name: 'today' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'MY HABITS!!' })).toBeInTheDocument()
     expect(useBloom.getState().unlocked).toBe(true)
   })
 
@@ -118,6 +118,6 @@ describe('app page guard', () => {
   it('lets an unlocked profile through', () => {
     useBloom.setState({ profile: { name: 'Bun', pinHash: null }, unlocked: true })
     open('/streaks')
-    expect(screen.getByRole('heading', { name: 'streaks' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'MY STREAKS!!' })).toBeInTheDocument()
   })
 })

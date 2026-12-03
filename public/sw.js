@@ -1,6 +1,6 @@
 // Bloom service worker: offline cache + reminder notification clicks.
 // Bump CACHE_VERSION on each release so users get fresh files.
-const CACHE_VERSION = 'bloom-v1'
+const CACHE_VERSION = 'bloom-v2'
 const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icon.svg']
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com']
 

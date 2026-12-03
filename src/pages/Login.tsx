@@ -67,7 +67,7 @@ export default function Login() {
         <span className="font-display text-4xl leading-none">bloom</span>
       </Link>
 
-      <div className="relative mx-auto flex max-w-[1040px] flex-wrap items-stretch gap-[26px]">
+      <div className="stagger relative mx-auto flex max-w-[1040px] flex-wrap items-stretch gap-[26px]">
         <section className="flex-[1_1_420px] rounded-[44px] bg-pink-blush p-3 shadow-[0_0_0_3px_#F4A6C6,8px_10px_0_#9DB6EC]">
           <div className="box-border flex h-full flex-col gap-3.5 rounded-[34px] border-[3px] border-pink bg-pink-cream p-7 text-plum">
             <div
