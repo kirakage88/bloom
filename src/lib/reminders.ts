@@ -52,6 +52,7 @@ const MESSAGES: Record<ReminderTone, (name: string) => string> = {
   bestie: (n) => `hey bestie, time for ${n}! you've got this 💕`,
   calm: (n) => `a gentle nudge: ${n} whenever you're ready.`,
   hype: (n) => `LET'S GO! ${n} time, you're on fire! 🔥`,
+  boyfriend: (n) => `hey babe, ${n} time 🥺 proud of you already, love you ♡`,
 }
 
 export const reminderMessage = (tone: ReminderTone, habitName: string): string =>

@@ -83,7 +83,7 @@ export interface Habit {
 /** habitId -> dateKey -> number of check-ins that day. */
 export type Checkins = Record<string, Record<DateKey, number>>
 
-export type ReminderTone = 'bestie' | 'calm' | 'hype'
+export type ReminderTone = 'bestie' | 'calm' | 'hype' | 'boyfriend'
 
 export interface Settings {
   confetti: boolean

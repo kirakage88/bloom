@@ -1,7 +1,7 @@
 import { reminderMessage } from '../../lib/reminders'
 import type { ReminderTone } from '../../lib/types'
 
-const TONES: ReminderTone[] = ['bestie', 'calm', 'hype']
+const TONES: ReminderTone[] = ['bestie', 'calm', 'hype', 'boyfriend']
 
 /** Tone picker (a radio group) with two sample bubbles that follow the choice. */
 export function VibeCard({ tone, onChange }: { tone: ReminderTone; onChange: (t: ReminderTone) => void }) {

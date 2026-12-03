@@ -107,8 +107,8 @@ describe('reminderGroup and messages', () => {
   })
 
   it('changes the message with the tone', () => {
-    const msgs = (['bestie', 'calm', 'hype'] as const).map((t) => reminderMessage(t, 'journal'))
-    expect(new Set(msgs).size).toBe(3)
+    const msgs = (['bestie', 'calm', 'hype', 'boyfriend'] as const).map((t) => reminderMessage(t, 'journal'))
+    expect(new Set(msgs).size).toBe(4)
     expect(msgs.every((m) => m.includes('journal'))).toBe(true)
   })
 })
