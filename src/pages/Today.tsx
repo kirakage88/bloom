@@ -54,11 +54,7 @@ export default function Today() {
         MY HABITS!!
       </PageTitle>
 
-      <div className="flex flex-wrap gap-[18px]">
-        <StatCard
-          current={overallStreak(habits, checkins, now, frozen)}
-          best={overallLongestStreak(habits, checkins, frozen)}
-        />
+      <div className="flex flex-wrap gap-4 md:gap-[18px]">
         <HabitsCard
           all={active}
           todays={todays}
@@ -69,13 +65,17 @@ export default function Today() {
           onLog={(h, amount) => logAmount(h.id, todayK, h.dailyGoal, amount)}
           onReset={(h) => resetHabit(h.id, todayK)}
         />
+        <StatCard
+          current={overallStreak(habits, checkins, now, frozen)}
+          best={overallLongestStreak(habits, checkins, frozen)}
+        />
       </div>
 
       {todays.length > 0 && <BloomedBanner done={done} total={todays.length} />}
 
       <GardenCard habits={habits} checkins={checkins} now={now} frozen={frozen} />
 
-      <div className="flex flex-wrap gap-[18px]">
+      <div className="flex flex-wrap gap-4 md:gap-[18px]">
         <RemindersCard
           habits={habits}
           allReminders={settings.remindersEnabled}

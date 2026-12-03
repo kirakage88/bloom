@@ -16,12 +16,12 @@ export function SkyCard({
   return (
     <section
       {...rest}
-      className={`sky relative overflow-hidden rounded-[28px] border-[3px] border-white text-white shadow-[0_0_0_2.5px_#A9BFEF] ${className}`}
+      className={`sky relative overflow-hidden rounded-[20px] border-[3px] border-white text-white shadow-[0_0_0_2.5px_#A9BFEF] md:rounded-[28px] ${className}`}
     >
       {switchTone !== 'none' && (
         <span
           aria-hidden="true"
-          className={`absolute right-[18px] top-[18px] flex h-[30px] w-16 items-center border-[2.5px] border-white px-1 ${
+          className={`absolute right-[18px] top-[18px] hidden h-[30px] w-16 md:flex items-center border-[2.5px] border-white px-1 ${
             switchTone === 'pink' ? 'justify-end bg-pink' : 'justify-start bg-[#C9D3EE]'
           } rounded-full`}
         >

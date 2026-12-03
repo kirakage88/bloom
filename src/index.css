@@ -69,6 +69,30 @@
       linear-gradient(180deg, #a3baf2, #6584d8);
     background-size: 44px 44px, 100% 100%;
   }
+  /*
+   * The bottom tab bar shows on phones and on touch tablets (iPad), and hides on desktop-sized
+   * screens with a mouse. `.pb-tabbar` leaves room under the page for it.
+   */
+  .tabbar {
+    display: block;
+  }
+  .pb-tabbar {
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  }
+  @media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+    .tabbar {
+      display: none;
+    }
+    .pb-tabbar {
+      padding-bottom: 3.5rem;
+    }
+  }
+  /* Header links are replaced by the tab bar on touch tablets. */
+  @media (min-width: 768px) and (hover: none) and (pointer: coarse) {
+    .header-nav {
+      display: none !important;
+    }
+  }
   .btn {
     @apply inline-flex items-center justify-center rounded-full border-[2.5px] border-ink font-extrabold no-underline;
   }

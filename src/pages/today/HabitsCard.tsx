@@ -38,18 +38,18 @@ export function HabitsCard({
   return (
     <PaperCard id="today" labelledBy="today-title" tabs={4} className="flex-[2_1_440px]">
       <LabelPill>{format(now, 'EEE').toLowerCase()}</LabelPill>
-      <div className="flex flex-wrap items-center justify-between gap-2.5 pr-[50px]">
-        <h2 id="today-title" className="mt-2 text-[30px] font-normal leading-[1.1]">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 md:pr-[50px]">
+        <h2 id="today-title" className="mt-1 text-[22px] font-normal leading-[1.1] md:mt-2 md:text-[30px]">
           today's habits
         </h2>
         <Link
           to="/habits/new"
-          className="flex items-center rounded-full border-[2.5px] border-ink bg-pink px-4 text-[15px] font-extrabold text-ink no-underline"
+          className="flex items-center rounded-full border-2 border-ink bg-pink px-3.5 text-sm font-extrabold md:border-[2.5px] md:px-4 md:text-[15px] text-ink no-underline"
         >
           + add habit
         </Link>
       </div>
-      <p className="mb-3.5 mt-0.5 text-base font-bold text-[#4A63B8]" aria-live="polite">
+      <p className="mb-3 mt-0.5 text-sm font-bold md:mb-3.5 md:text-base text-[#4A63B8]" aria-live="polite">
         {message}
       </p>
       {todays.length > 0 && (

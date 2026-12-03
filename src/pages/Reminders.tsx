@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom'
 import { HeartIcon } from '../components/HeartIcon'
 import { PageTitle } from '../components/PageTitle'
+import { isIOS } from '../lib/platform'
 import { groupReminders } from '../lib/reminders'
 import { useBloom } from '../store/useBloom'
 import { Alarms } from './reminders/Alarms'
@@ -22,6 +23,15 @@ export default function Reminders() {
   return (
     <>
       <PageTitle icon={<HeartIcon />}>REMINDERS!!</PageTitle>
+      {isIOS() && (
+        <p
+          role="note"
+          className="m-0 rounded-[20px] border-2 border-sky-line bg-white p-4 text-sm font-bold leading-snug text-wine"
+        >
+          On iPhone and iPad, reminders and alarms only ring while Bloom is open, because iOS doesn’t let web apps
+          schedule alerts in the background. Keep Bloom open (or on screen) when you need one.
+        </p>
+      )}
       <div className="flex flex-wrap items-start gap-[18px]">
         <div className="flex min-w-0 flex-[999_1_460px] flex-col gap-[18px]">
           {groups.length === 0 ? (

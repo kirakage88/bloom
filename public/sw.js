@@ -1,7 +1,11 @@
 // Bloom service worker: offline cache + reminder notification clicks.
 // Bump CACHE_VERSION on each release so users get fresh files.
-const CACHE_VERSION = 'bloom-v2'
-const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icon.svg']
+const CACHE_VERSION = 'bloom-v3'
+// The site may live under a sub-path (GitHub Pages: /bloom/), so everything is relative to the worker's scope.
+const BASE = self.registration.scope
+const SHELL = ['', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'].map(
+  (p) => BASE + p,
+)
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com']
 
 self.addEventListener('install', (event) => {
@@ -25,7 +29,7 @@ self.addEventListener('fetch', (event) => {
 
   // Page navigations: network first, fall back to the cached app shell.
   if (req.mode === 'navigate') {
-    event.respondWith(fetch(req).catch(() => caches.match('/index.html')))
+    event.respondWith(fetch(req).catch(() => caches.match(BASE + 'index.html')))
     return
   }
 
@@ -52,7 +56,7 @@ self.addEventListener('notificationclick', (event) => {
   event.waitUntil(
     self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((wins) => {
       for (const w of wins) if ('focus' in w) return w.focus()
-      return self.clients.openWindow('/today')
+      return self.clients.openWindow(BASE + 'today')
     }),
   )
 })

@@ -9,7 +9,7 @@ export const browserNotify: NotifyApi = {
   supported: () => typeof Notification !== 'undefined',
   permission: () => (typeof Notification === 'undefined' ? 'denied' : Notification.permission),
   show: (title, body) => {
-    new Notification(title, { body, icon: '/icon.svg' })
+    new Notification(title, { body, icon: `${import.meta.env.BASE_URL}icon.svg` })
   },
 }
 
