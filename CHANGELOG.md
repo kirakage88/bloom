@@ -6,16 +6,34 @@ How to use this file: add each change under `## [Unreleased]` as you make it. Wh
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-07
+
+Your habits now grow into a garden, you can put Bloom widgets on your Windows desktop, and alarms and the phone navigation are fixed.
+
 ### Added
 
-- **Flower garden:** the Streaks page now has a little round hill planted with a flower for each of your habits, grown to the stage it has reached (sprout, bud or full bloom). Tap a flower to see it and open the habit.
-- **Desktop widgets (Windows app):** add any of four framed widgets to your desktop from Profile: flower garden, streak garden, today's habits (you can check them off there) and alarms. Drag them by the title bar, lock them in place, and they remember where you left them. Habit and alarm names are hidden when you use a PIN.
+- **Flower garden:** the Streaks page now has a little round hill planted with a flower for each of your habits, grown to the stage it has reached (sprout, bud or full bloom). Tap a flower to see its best streak and open the habit.
+- **Desktop widgets (Windows app):** four framed widgets you can add from Profile:
+  - **Flower garden:** your flowers on their hill.
+  - **Streak garden:** your current streak and the last 16 weeks.
+  - **Today's habits:** check habits off right from the desktop.
+  - **Alarms:** the next three alarms and how long until they ring.
+- **Widget controls:** drag widgets by the title bar, lock them in place, and open Bloom with the heart button. They remember where you left them, and hide habit and alarm names when you use a PIN.
+
+### Changed
+
+- **Phone and iPad:** the bottom bar is now today, habits, add, streaks and remind. Open your profile from the round button at the top.
 
 ### Fixed
 
 - **Alarms and reminders:** they now run on every screen, including the opening page and the PIN lock. Before, nothing rang until you had opened a page inside the app.
-- **Windows app:** alarms are no longer slowed down while the window is minimized or hidden in the tray.
-- **Phone and iPad:** the bottom bar now has a "habits" tab, so you can see and edit all your habits. Profile is opened from the round button at the top.
+- **Windows app:** stopped the app's timers from being slowed down while the window is minimized or hidden in the tray, so alarms stay on time.
+- **Phone and iPad:** you can see and edit all your habits again, with a new "habits" tab in the bottom bar.
+
+### Known limitations
+
+- Widgets are new and only in the Windows app. Showing the desktop (Win+D) may hide them, and there are no size or color options yet.
+- Widgets only work while Bloom is running. Turn on "keep running in the tray when closed" in Profile.
 
 ## [0.1.0] - 2026-12-03
 
@@ -42,6 +60,8 @@ First release of Bloom, a cute habit tracker with streaks, reminders and alarms.
 - Windows notifications have no Snooze or Dismiss buttons; those are in the Bloom window.
 - The desktop app needs internet the first time to load its fonts.
 
-[Unreleased]: https://github.com/kirakage88/bloom/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/kirakage88/bloom/compare/v0.1.1...HEAD
+
+[0.1.1]: https://github.com/kirakage88/bloom/compare/v0.1.0...v0.1.1
 
 [0.1.0]: https://github.com/kirakage88/bloom/releases/tag/v0.1.0
