@@ -2,12 +2,14 @@ import { Link, useLocation } from 'react-router-dom'
 import { HeartIcon } from '../components/HeartIcon'
 import { PageTitle } from '../components/PageTitle'
 import { badgeShelf, totalCheckins } from '../lib/badges'
+import { flowerBed } from '../lib/garden'
 import { rankHabits } from '../lib/ranking'
 import { overallLongestStreak, overallStreak, perfectWeeks } from '../lib/streaks'
 import { useFreezes } from '../lib/useFreezes'
 import { useToday } from '../lib/useToday'
 import { useBloom } from '../store/useBloom'
 import { BadgeShelf } from './streaks/BadgeShelf'
+import { FlowerGarden } from './streaks/FlowerGarden'
 import { GardenSection } from './streaks/GardenSection'
 import { Ranking } from './streaks/Ranking'
 import { StatTiles, StreakHero } from './streaks/StreakHero'
@@ -41,6 +43,8 @@ export default function Streaks() {
           freezes={freezes}
         />
       </div>
+
+      <FlowerGarden flowers={flowerBed(habits, checkins, now)} />
 
       <GardenSection habits={habits} checkins={checkins} now={now} frozen={frozen} />
 

@@ -1,6 +1,5 @@
 import { Navigate, Outlet, useLocation } from 'react-router-dom'
 import { useBloom } from '../store/useBloom'
-import { AlarmRunner } from './AlarmRunner'
 import { Celebration } from './Celebration'
 import { Decor } from './Decor'
 import { Header } from './Header'
@@ -57,7 +56,6 @@ export function AppLayout() {
         </div>
       </div>
       <TabBar />
-      <AlarmRunner />
       <Celebration />
     </div>
   )

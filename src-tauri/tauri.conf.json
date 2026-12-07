@@ -19,6 +19,7 @@
         "minWidth": 360,
         "minHeight": 600,
         "visible": false,
+        "additionalBrowserArgs": "--disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection --autoplay-policy=no-user-gesture-required --disable-background-timer-throttling --disable-renderer-backgrounding --disable-backgrounding-occluded-windows",
         "resizable": true,
         "fullscreen": false
       }

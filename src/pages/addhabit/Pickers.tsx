@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { folderColor } from '../../lib/habits'
-import { FlowerDrawing } from '../detail/Flower'
+import { FlowerDrawing } from '../../components/flower/Flower'
 import {
   COLORS,
   DESIGN_FOLDERS,

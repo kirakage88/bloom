@@ -25,15 +25,34 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run test
+      # The release description is this version's section of CHANGELOG.md (the heading "## [x.y.z] - date").
+      - name: Read release notes from CHANGELOG.md
+        id: notes
+        shell: bash
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          body=$(awk -v v="$version" '
+            index($0, "## [" v "]") == 1 { found=1; next }
+            found && index($0, "## [") == 1 { exit }
+            found && substr($0, 1, 1) == "[" { next }
+            found { print }
+          ' CHANGELOG.md)
+          if [ -z "$(echo "$body" | tr -d '[:space:]')" ]; then
+            body="Windows installer for Bloom."
+          fi
+          {
+            echo 'body<<NOTES_EOF'
+            echo "$body"
+            echo
+            echo '**Install:** download `Bloom_*_x64-setup.exe` below and run it.'
+            echo 'NOTES_EOF'
+          } >> "$GITHUB_OUTPUT"
       - uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           tagName: ${{ github.ref_name }}
           releaseName: Bloom ${{ github.ref_name }}
-          releaseBody: |
-            Windows installer for Bloom. Download the `Bloom_*_x64-setup.exe` file below and run it.
-            Windows may show a "protected your PC" notice because the app is not code-signed yet:
-            choose "More info", then "Run anyway".
+          releaseBody: ${{ steps.notes.outputs.body }}
           releaseDraft: true
           prerelease: false

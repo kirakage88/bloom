@@ -1,4 +1,4 @@
-import { bringToFront, desktopNotify, syncDesktopSettings } from './desktop'
+import { bringToFront, desktopNotify, syncDesktopSettings, syncWidgets } from './desktop'
 import { notify } from './notify'
 
 function fakeTauri() {
@@ -33,6 +33,18 @@ describe('desktop adapter', () => {
     await syncDesktopSettings({ startAtLogin: false, closeToTray: false })
     expect(t.invoke).toHaveBeenLastCalledWith('set_close_to_tray', { enabled: false })
     expect(t.disable).toHaveBeenCalled()
+  })
+
+  it('opens the chosen widgets and closes the rest, even if one fails', async () => {
+    const t = fakeTauri()
+    t.invoke.mockRejectedValueOnce(new Error('boom'))
+    await expect(syncWidgets(['today'])).resolves.toBeUndefined()
+    expect(t.invoke.mock.calls.map((c) => c[1])).toEqual([
+      { kind: 'garden', enabled: false },
+      { kind: 'streak', enabled: false },
+      { kind: 'today', enabled: true },
+      { kind: 'alarms', enabled: false },
+    ])
   })
 
   it('shows the window when asked, and swallows native errors', async () => {

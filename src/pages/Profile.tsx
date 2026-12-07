@@ -10,6 +10,7 @@ import { DangerCard } from './profile/DangerCard'
 import { LookCard } from './profile/LookCard'
 import { ProfileCard } from './profile/ProfileCard'
 import { AlarmSoundCard, DesktopCard } from './profile/SoundAndDesktopCards'
+import { WidgetsCard } from './profile/WidgetsCard'
 
 /** A small card pointing to the History page, which is not in the main nav. */
 function HistoryLink() {
@@ -62,6 +63,7 @@ export default function Profile() {
           <LookCard settings={settings} onChange={updateSettings} />
           <AlarmSoundCard settings={settings} onChange={updateSettings} />
           <DesktopCard settings={settings} onChange={updateSettings} />
+          <WidgetsCard settings={settings} onChange={updateSettings} />
           <HistoryLink />
           <AccountCard key={profile.createdAt ?? profile.name} profile={profile} />
           <DangerCard />

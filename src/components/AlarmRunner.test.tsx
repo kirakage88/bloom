@@ -42,10 +42,10 @@ const habit: Habit = {
   createdAt: '2026-01-01',
 }
 
-function open(alarms: Alarm[]) {
+function open(alarms: Alarm[], path = '/today', pinHash: string | null = null) {
   useBloom.setState({
-    profile: { name: 'Bun', pinHash: null },
-    unlocked: true,
+    profile: { name: 'Bun', pinHash },
+    unlocked: !pinHash,
     habits: [habit],
     checkins: {},
     settings: { ...DEFAULT_SETTINGS },
@@ -53,7 +53,7 @@ function open(alarms: Alarm[]) {
     history: [],
   })
   return render(
-    <MemoryRouter initialEntries={['/today']}>
+    <MemoryRouter initialEntries={[path]}>
       <App />
     </MemoryRouter>,
   )
@@ -129,6 +129,19 @@ describe('ringing', () => {
     expect(screen.queryByRole('dialog', { name: 'Alarm ringing' })).not.toBeInTheDocument()
     expect(stopRing).toHaveBeenCalled()
     expect(useBloom.getState().history.at(-1)).toMatchObject({ type: 'alarm-missed', detail: 'not answered' })
+  })
+
+  // The desktop app opens on "/" (also when it starts in the tray at login).
+  it('rings on the landing page', async () => {
+    open([alarm()], '/')
+    await advance(3000)
+    expect(screen.getByRole('dialog', { name: 'Alarm ringing' })).toBeInTheDocument()
+  })
+
+  it('rings while Bloom is PIN-locked', async () => {
+    open([alarm()], '/today', 'salt:hash')
+    await advance(3000)
+    expect(screen.getByRole('dialog', { name: 'Alarm ringing' })).toBeInTheDocument()
   })
 
   it('does not ring a switched-off alarm', async () => {

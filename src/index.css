@@ -443,3 +443,11 @@ a:active {
     scroll-behavior: auto !important;
   }
 }
+
+/* The desktop widget window is see-through: only the hill is painted. */
+html[data-widget],
+html[data-widget] body {
+  background: transparent !important;
+  overflow: hidden;
+  user-select: none;
+}

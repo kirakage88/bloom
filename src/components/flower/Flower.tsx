@@ -78,16 +78,19 @@ export function FlowerDrawing({
   stage,
   color,
   width = 170,
+  ground = true,
 }: {
   kind: FlowerKind
   stage: FlowerStage
   color: string
   width?: number
+  /** The pink patch under the stem; off when the flower is planted on other ground. */
+  ground?: boolean
 }) {
   const Kind = KINDS[kind] ?? Smile
   return (
     <svg viewBox="0 0 120 140" width={width} height={(width * 140) / 120} aria-hidden="true" fill="none" strokeLinecap="round">
-      <ellipse cx="60" cy="128" rx="36" ry="9" fill="#FBD3E3" stroke={INK} strokeWidth="2.5" />
+      {ground && <ellipse cx="60" cy="128" rx="36" ry="9" fill="#FBD3E3" stroke={INK} strokeWidth="2.5" />}
       <Kind stage={stage} color={color} />
     </svg>
   )

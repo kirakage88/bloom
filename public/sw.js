@@ -1,6 +1,6 @@
 // Bloom service worker: offline cache + reminder notification clicks.
 // Bump CACHE_VERSION on each release so users get fresh files.
-const CACHE_VERSION = 'bloom-v3'
+const CACHE_VERSION = 'bloom-v5'
 // The site may live under a sub-path (GitHub Pages: /bloom/), so everything is relative to the worker's scope.
 const BASE = self.registration.scope
 const SHELL = ['', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'].map(

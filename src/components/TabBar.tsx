@@ -1,20 +1,20 @@
-import { NavLink } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
+
+const tab = (active: boolean) =>
+  `flex flex-1 flex-col items-center justify-center font-pixel text-[13px] ${active ? 'text-pink-deep' : 'text-plum'}`
 
 const side = (to: string, label: string) => (
-  <NavLink
-    to={to}
-    className={({ isActive }) =>
-      `flex flex-1 flex-col items-center justify-center font-pixel text-[13px] ${
-        isActive ? 'text-pink-deep' : 'text-plum'
-      }`
-    }
-  >
+  <NavLink to={to} className={({ isActive }) => tab(isActive)}>
     {label}
   </NavLink>
 )
 
-/** Phone bottom bar: today, streaks, raised +, remind, me. */
+/** Phone bottom bar: today, habits, raised +, streaks, remind. Profile is the header's avatar. */
 export function TabBar() {
+  const { pathname } = useLocation()
+  // "habits" stays lit on a habit's detail and edit pages; "+" owns /habits/new.
+  const inHabits = pathname.startsWith('/habits') && pathname !== '/habits/new'
+
   return (
     <nav
       aria-label="Tabs"
@@ -22,7 +22,9 @@ export function TabBar() {
     >
       <div className="mx-auto flex h-16 max-w-md items-center">
         {side('/today', 'today')}
-        {side('/streaks', 'streaks')}
+        <Link to="/habits" aria-current={inHabits ? 'page' : undefined} className={tab(inHabits)}>
+          habits
+        </Link>
         <span className="flex flex-1 justify-center">
           <NavLink
             to="/habits/new"
@@ -34,8 +36,8 @@ export function TabBar() {
             </svg>
           </NavLink>
         </span>
+        {side('/streaks', 'streaks')}
         {side('/reminders', 'remind')}
-        {side('/profile', 'me')}
       </div>
     </nav>
   )

@@ -125,3 +125,26 @@ describe('Streaks page', () => {
     expect(within(filter).queryByRole('button', { name: 'old' })).not.toBeInTheDocument()
   })
 })
+
+describe('flower garden', () => {
+  const garden = () => screen.getByRole('region', { name: 'flower garden' })
+
+  it('plants one flower per active habit with its stage', () => {
+    open([habit('water'), habit('read'), habit('old', { archived: true })])
+    const flowers = within(garden()).getAllByRole('button')
+    expect(flowers.map((f) => f.getAttribute('aria-label'))).toEqual(['water: sprout', 'read: sprout'])
+    expect(garden()).toHaveTextContent('2 flowers · 0 in full bloom')
+  })
+
+  it('shows a tapped flower with a link to its habit', async () => {
+    open([habit('water')])
+    await userEvent.click(within(garden()).getByRole('button', { name: 'water: sprout' }))
+    expect(garden()).toHaveTextContent('7 more days to bud')
+    expect(within(garden()).getByRole('link', { name: 'open habit →' })).toHaveAttribute('href', '/habits/water')
+  })
+
+  it('invites you to plant one when there are no habits', () => {
+    open([])
+    expect(within(garden()).getByRole('link', { name: 'plant a habit' })).toHaveAttribute('href', '/habits/new')
+  })
+})

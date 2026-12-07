@@ -1,3 +1,4 @@
+import type { WidgetKind } from './widgets'
 /** yyyy-MM-dd in the user's local timezone. */
 export type DateKey = string
 
@@ -104,6 +105,9 @@ export interface Settings {
   /** Desktop app only: launch at login, and keep running in the tray when the window closes. */
   startAtLogin: boolean
   closeToTray: boolean
+  /** Desktop app only: which widgets are on the desktop, and whether they can be dragged. */
+  widgets: WidgetKind[]
+  widgetLocked: boolean
   /** Old stored count, no longer read: the balance is worked out from the check-ins (see lib/freezes.ts). */
   streakFreezes: number
   /** Days the auto-freeze switch was on: first day, and last day once it was turned off again. */
@@ -147,6 +151,8 @@ export const DEFAULT_SETTINGS: Settings = {
   theme: 'sky',
   startAtLogin: false,
   closeToTray: false,
+  widgets: [],
+  widgetLocked: false,
   streakFreezes: 2,
 }
 
